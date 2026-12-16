@@ -857,6 +857,33 @@ body.on-dash .wrap,body.on-dash .masthead .in{max-width:1180px}
 @media (max-width:640px){.dfilters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dfilters .f:first-child{grid-column:1/-1}.stat .v{font-size:56px}.stat .l{font-size:13px}.mchart{height:180px}.mlabels{font-size:9.5px}.mchart .bar b{font-size:10px}}
 @media (max-width:520px){.masthead img{height:68px} .masthead .in{padding-block:16px 14px} .navband .in{gap:2px} .navband button{flex:1;padding-inline:8px;font-size:14px} .phase{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== G-Force ===== */
+.gfform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 12px}
+.gfload{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.gfdrop{align-items:stretch;text-align:left;border-color:color-mix(in srgb,var(--sc) 45%,var(--line))}
+.gfdot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--sc,var(--accent));margin-right:7px;vertical-align:-1px}
+.gfsd{--sc:inherit}.gfdrop .gfdot{background:var(--sc)}
+.gfcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gfseg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface);align-self:flex-start}
+.gfseg button{border:0;background:none;color:var(--fg);font:600 14px var(--f-display);padding:9px 16px;min-height:42px;cursor:pointer}
+.gfseg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.gfgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:820px){.gfgrid{grid-template-columns:minmax(0,1fr)}}
+.gfz{width:100%;height:clamp(240px,38vw,360px);display:block;cursor:crosshair}.gfo{width:100%;height:90px;display:block;cursor:pointer}.gfv{width:100%;height:230px;display:block}
+.gfkp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+.gfkp4{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.gfk{border-top:3px solid var(--line);padding-top:6px}.gfk.big{border-top-color:var(--accent)}
+.gfk b{display:block;font:700 clamp(20px,2.6vw,26px)/1.15 var(--f-display);color:var(--head)}.gfk span{font-size:12.5px;color:var(--muted)}
+.gftab tr.on td{background:var(--accent-soft)}.gftab td,.gftab th{white-space:nowrap}.gftab input[type=checkbox]{width:20px;height:20px}
+.gfcmp{display:grid;gap:2px}
+.gfcr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1.6fr) 58px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.gfcr .lb{font-size:13px;font-weight:600}.gfcr .lb small{display:block;font-weight:400;color:var(--muted)}
+.gfbar{display:flex;justify-content:flex-end;align-items:center;height:22px;border-radius:4px;padding:0 6px;color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;min-width:fit-content}
+.gfcr .ls{text-align:right;font:700 17px var(--f-display);color:var(--head)}.gfcr .ls.lo{color:var(--bad)}
+.gfecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.gfpc{border-left:4px solid var(--accent)}
+.card p.small{overflow-wrap:anywhere}
 </style>
 
 <header class="masthead"><button class="bkbtn" id="bkbtn" type="button" title="Descargar respaldo de todos los datos" onclick="exportBackup().catch(e=>alert(e.message||e))">⬇ Respaldo</button><button class="thbtn" id="thbtn" data-theme-toggle aria-label="Cambiar a modo claro" title="Modo claro / oscuro"></button><div class="in">
@@ -1035,6 +1062,13 @@ pf_iso:{n:"Flexores plantares",a:"fuerza",h:"CC",u:"N",hb:true,
 ev_iso:{n:"Eversión de tobillo",a:"fuerza",h:"CC",u:"N",hb:true,
  obj:"Fuerza de peroneos tras esguince.",how:"Pie neutro, correa en borde lateral del antepié; estabilizar tibia.",
  out:"Fuerza y LSI.",interp:"Su déficit se asocia a inestabilidad recurrente.",err:"Rotar la pierna.",prec:"—"},
+sq_iso:{n:"Squat isométrico",a:"fuerza",h:"CC",u:"N",hb:true,
+ obj:"Fuerza isométrica máxima de extensión de extremidad inferior (bilateral o unilateral).",
+ how:"De pie, rodilla y cadera a ángulos fijos (registrar ambos), barra fija conectada a la célula anclada al suelo sin holgura. 2 submáximas + 3 máximas de 3–5 s, empujar lo más fuerte y rápido posible, 60–90 s de pausa.",
+ out:"Fuerza máxima (N), fuerza relativa (N/kg), RFD 0–100 y 0–200 ms e impulso 0–250 ms.",
+ interp:"Sirve para seguir a la misma persona con el mismo montaje. La fuerza máxima es la variable más estable; el RFD varía más entre intentos y depende de la frecuencia de muestreo.",
+ err:"Cambiar los ángulos o la altura de la barra entre sesiones, pretensión distinta, contramovimiento antes de empujar, registro que corta antes del pico.",
+ prec:"Evitar en dolor lumbar agudo o restricciones de carga axial."},
 nordic_ba:{n:"Nordic · ángulo de ruptura",a:"fuerza",h:"MJL",u:"°",hb:null,
  obj:"Posición en que deja de controlar el descenso nórdico.",
  how:"Tobillos sujetos, superficie acolchada, cámara lateral perpendicular con trocánter, rodilla y tobillo visibles. Descender en bloque sin flexionar cadera; 2–3 intentos.",
@@ -1601,7 +1635,7 @@ const rowId=r=>(r.tid||normKey(r.test))+"|"+normMetric(r)+"|"+(r.side||"");
 function mergeRows(a,b){const m=new Map();(a||[]).forEach(r=>m.set(rowId(r),r));(b||[]).forEach(r=>m.set(rowId(r),r));return[...m.values()]}
 function mergeEvalDoc(old,add){const zona=old.zona||add.zona||"";const files=[...(old.files||[])];(add.files||[]).forEach(f=>{if(!files.some(x=>x.name===f.name&&(x.asset||"")===(f.asset||"")))files.push(f)});
   const ctx={...(old.ctx||{})};Object.entries(add.ctx||{}).forEach(([k,v])=>{if(v)ctx[k]=v});
-  return{pid:old.pid,date:old.date,zona,tipo:old.tipo||add.tipo||"",folder:old.folder||add.folder||"",mass:add.mass||old.mass||"",ctx,rows:mergeRows(old.rows,add.rows),files,report:old.report||null,created:old.created||add.created||Date.now(),...((old.by||add.by)?{by:old.by||add.by}:{})}}
+  return{pid:old.pid,date:old.date,zona,tipo:old.tipo||add.tipo||"",folder:old.folder||add.folder||"",mass:add.mass||old.mass||"",ctx,rows:mergeRows(old.rows,add.rows),files,report:old.report||null,created:old.created||add.created||Date.now(),...((old.gf||add.gf)?{gf:{...(old.gf||{}),...(add.gf||{})}}:{}),...((old.by||add.by)?{by:old.by||add.by}:{})}}
 const tipoName=k=>(TIPO(k)||[0,"Sin clasificar"])[1];
 const S={agenda:[],aform:null,cal:null,calSel:null,pclub:"",clubOther:false,toast:"",leaveArm:null,tpick:null,aiMsg:"",nbm:false,allEv:false,tcat:null,bcat:null,tov:{},tedit:null,stOpen:null,lg:null,ls:null,bats:{},bedit:null,evoOpen:null,ren:null,pq:"",info:{},view:"inicio",dash:{period:"all",sport:"",tipo:"",year:new Date().getFullYear(),fab:false},pid:null,eid:null,form:null,pform:null,folder:null,test:null,q:"",patients:[],evals:[],loading:true,warn:"",confirm:null,busy:null,msg:"",msgErr:false,rep:null};
 let db=null,base=null,mem=false,sampleFn=null,canImg=false,assets=null,downloads=null;
@@ -1962,6 +1996,292 @@ async function runMjlImport(){const I=S.imp;if(!I)return;S.busy="imp";render();l
   S.busy=null;render();window.scrollTo(0,0)}
 
 const app=document.getElementById("app");
+
+/* =====================================================================
+   FUERZA ISOMÉTRICA · CÉLULA DE CARGA G-FORCE
+   Lee el CSV fuerza-tiempo, detecta cada contracción y calcula fuerza pico,
+   RFD (0–50…250 ms), RFD pico e impulso. Guarda el mejor intento por lado
+   como filas de la evaluación (src "G-Force") y una curva resumida en e.gf.
+   ===================================================================== */
+const GF_SIDES={D:["Derecho","#e07b3c"],I:["Izquierdo","#368a81"]};
+const GF_DEF={fc:50,on:"sd",val:3,bw:300,pr:20,net:true,best:"pk",fs:100};
+let gfCfg={...GF_DEF};try{Object.assign(gfCfg,JSON.parse(localStorage.getItem("vk-gf-cfg")||"{}"))}catch(e){}
+const gfSaveCfg=()=>{try{localStorage.setItem("vk-gf-cfg",JSON.stringify(gfCfg))}catch(e){}};
+const gfTests=()=>Object.keys(T).filter(k=>T[k].h==="CC");
+const gfEmpty=()=>({raw:null,file:"",err:"",ti:-1,fi:0,pol:"auto",man:{},inc:{},sel:0,att:[],sig:null,best:null});
+const gfN=(v,d=0)=>v==null||!isFinite(v)?"–":v.toLocaleString("es-CL",{minimumFractionDigits:d,maximumFractionDigits:d});
+function gfOpen(pid,eid){const p=S.patients.find(x=>x.id===pid)||{};const ev=eid?S.evals.find(x=>x.id===eid):null;
+  const tids=gfTests();
+  S.gf={pid,eid:eid||null,date:ev?ev.date:today(),tid:tids.includes("q_iso")?"q_iso":tids[0],mass:(ev&&ev.mass)||p.mass||"",d:"",ang:"",cur:"D",sides:{D:gfEmpty(),I:gfEmpty()},adv:false,mode:"pdf",pdfs:[]};
+  gfPrefill()}
+/* Reusa ángulo y brazo de palanca de la última vez que se midió este test al paciente */
+function gfPrefill(){const G=S.gf;const last=S.evals.filter(e=>e.pid===G.pid&&e.gf&&e.gf[G.tid]).sort((a,b)=>(b.date||"").localeCompare(a.date||""))[0];
+  const o=last?last.gf[G.tid]:null;G.d=o&&o.d?String(o.d):"";G.ang=o&&o.ang?String(o.ang):"";G.prefDate=o?last.date:""}
+
+function gfParse(txt){
+  const lines=String(txt).replace(/\r/g,"").split("\n").filter(l=>l.trim());
+  const probe=lines.slice(0,30).join("\n"),L=Math.min(lines.length,30)*.5,cnt=c=>probe.split(c).length-1;
+  const sep=cnt("\t")>=L?"\t":cnt(";")>=L?";":cnt(",")>=L?",":/\s+/;const dec=sep==="\t"||sep===";";
+  let head=null;const rows=[];
+  for(const l of lines){const parts=l.split(sep).map(x=>x.trim().replace(/^"|"$/g,""));
+    const nums=parts.map(x=>{const q=dec?x.replace(",","."):x;return q===""?NaN:Number(q)});const ok=nums.filter(isFinite).length;
+    if(ok===0||ok<parts.length/2){if(!rows.length)head=parts;continue}rows.push(nums)}
+  if(rows.length<20)throw new Error("no encontré una serie de datos fuerza-tiempo");
+  const nc=Math.max(...rows.map(r=>r.length));
+  return{cols:[...Array(nc)].map((_,j)=>rows.map(r=>r[j])),names:[...Array(nc)].map((_,j)=>head&&head[j]?head[j]:"Columna "+(j+1))}}
+function gfGuess(p){const n=p.names.map(x=>x.toLowerCase()),nc=p.cols.length;
+  const mono=c=>{const m=Math.min(c.length,500);let k=0;for(let i=1;i<m;i++)if(c[i]>c[i-1])k++;return k>m*.95};
+  let ti=n.findIndex(x=>/tiem|time|^t$|^t\s|\(s\)|\(ms\)|seg/.test(x));if(ti<0)ti=p.cols.findIndex(mono);
+  let fi=n.findIndex((x,i)=>i!==ti&&/fuer|force|carga|load|\bn\b|\(n\)|kg|newton/.test(x));
+  if(fi<0)for(let j=nc-1;j>=0;j--)if(j!==ti&&!mono(p.cols[j])){fi=j;break}
+  return{ti,fi:fi<0?nc-1:fi}}
+function gfLoad(sd,txt,name){const s=S.gf.sides[sd];
+  try{const p=gfParse(txt);const g=gfGuess(p);Object.assign(s,gfEmpty(),{raw:p,file:name,ti:g.ti,fi:g.fi})}
+  catch(e){Object.assign(s,gfEmpty(),{err:"No pude leer "+name+": "+e.message})}
+  S.gf.cur=sd;gfRun();render()}
+
+function gfButter(x,fs,fc){if(fc>=fs/2*.95||x.length<8)return x.slice();
+  const wc=Math.tan(Math.PI*fc/fs),k1=Math.SQRT2*wc,k2=wc*wc,a0=k2/(1+k1+k2),a1=2*a0,a2=a0,b1=2*a0*(1/k2-1),b2=1-(a0+a1+a2+b1);
+  const pass=v=>{const y=new Float64Array(v.length);y[0]=v[0];y[1]=v[1];for(let i=2;i<v.length;i++)y[i]=a0*v[i]+a1*v[i-1]+a2*v[i-2]+b1*y[i-1]+b2*y[i-2];return y};
+  const n=x.length,pad=Math.min(n-2,Math.round(fs*.2)),ext=new Float64Array(n+2*pad);
+  for(let i=0;i<pad;i++){ext[i]=2*x[0]-x[pad-i];ext[ext.length-1-i]=2*x[n-1]-x[n-1-pad+i]}
+  ext.set(x,pad);let y=pass(ext);y.reverse();y=pass(y);y.reverse();return y.slice(pad,pad+n)}
+function gfInterp(t,f,q){if(q<=t[0])return f[0];if(q>t[t.length-1])return null;let a=0,b=t.length-1;while(b-a>1){const m=(a+b)>>1;if(t[m]<=q)a=m;else b=m}return f[a]+(f[b]-f[a])*(q-t[a])/((t[b]-t[a])||1)}
+function gfPrep(s){const c=gfCfg,p=s.raw;let f=Float64Array.from(p.cols[s.fi],v=>isFinite(v)?v:NaN),t;
+  if(s.ti>=0){t=Float64Array.from(p.cols[s.ti]);const dts=[];for(let i=1;i<Math.min(t.length,2000);i++)dts.push(t[i]-t[i-1]);dts.sort((a,b)=>a-b);const dt=dts[dts.length>>1];
+    if(/ms/i.test(p.names[s.ti]||"")||dt>=.5||(t[t.length-1]>200&&dt>.2))t=t.map(v=>v/1000);const t0=t[0];t=t.map(v=>v-t0)}
+  else t=Float64Array.from(f,(_,i)=>i/(c.fs||100));
+  const keep=[];for(let i=0;i<f.length;i++)if(isFinite(f[i])&&isFinite(t[i]))keep.push(i);
+  f=Float64Array.from(keep,i=>f[i]);t=Float64Array.from(keep,i=>t[i]);
+  const fs=(t.length-1)/((t[t.length-1]-t[0])||1);const unit=/kg/i.test(p.names[s.fi]||"")?"kgf":"N";if(unit==="kgf")f=f.map(v=>v*9.80665);
+  let pol=s.pol;if(pol==="auto"){let mx=-Infinity,mn=Infinity;for(const v of f){if(v>mx)mx=v;if(v<mn)mn=v}const h=Array.from(f.slice(0,Math.max(5,Math.round(f.length*.03)))).sort((a,b)=>a-b),b0=h[h.length>>1];pol=(b0-mn)>(mx-b0)*1.5?"-1":"1"}
+  if(pol==="-1")f=f.map(v=>-v);
+  const fc=Math.min(c.fc,fs*.45);return{t,f:gfButter(f,fs,fc),fs,unit,pol,fc}}
+function gfSegment(t,f){const n=f.length,so=Array.from(f).sort((a,b)=>a-b),lo=so[Math.floor(n*.05)],hi=so[Math.floor(n*.995)],th=lo+.35*(hi-lo);
+  const r=[];let inR=false,st=0;for(let i=0;i<n;i++){if(!inR&&f[i]>th){inR=true;st=i}else if(inR&&f[i]<th){inR=false;r.push([st,i])}}if(inR)r.push([st,n-1]);
+  const m=[];r.forEach(x=>{const l=m[m.length-1];if(l&&t[x[0]]-t[l[1]]<.3)l[1]=x[1];else m.push(x)});return m.filter(x=>t[x[1]]-t[x[0]]>.25)}
+function gfAnalyze(s){if(!s.raw){s.att=[];s.sig=null;s.best=null;return}
+  const c=gfCfg,sig=gfPrep(s),{t,f,fs}=sig;s.sig=sig;const regs=gfSegment(t,f);
+  s.att=regs.map((r,j)=>{const lim=j?regs[j-1][1]:0,st=r[0],en=r[1],wb=Math.max(3,Math.round(c.bw/1000*fs)),hi=Math.max(lim+2,st-Math.round(.05*fs));
+    let base=0,sd=0,best=Infinity;
+    if(hi-lim<=wb){const sg=f.slice(lim,hi);base=sg.reduce((a,b)=>a+b,0)/sg.length;sd=Math.sqrt(sg.reduce((a,b)=>a+(b-base)**2,0)/sg.length)}
+    else for(let i=lim;i+wb<=hi;i+=Math.max(1,wb>>2)){let m=0;for(let q=i;q<i+wb;q++)m+=f[q];m/=wb;let v=0;for(let q=i;q<i+wb;q++)v+=(f[q]-m)**2;v=Math.sqrt(v/wb);if(v<best){best=v;base=m;sd=v}}
+    let ip=st;for(let i=st;i<=en;i++)if(f[i]>f[ip])ip=i;
+    const thr=base+(c.on==="sd"?Math.max(c.val*sd,.5):c.on==="abs"?c.val:(f[ip]-base)*c.val/100);
+    let i0=st;while(i0>lim&&f[i0]>thr)i0--;const auto=i0;if(s.man[j]!=null)i0=s.man[j];
+    const t0=t[i0],F0=f[i0],R={};[50,100,150,200,250].forEach(w=>{const v=gfInterp(t,f,t0+w/1000);R[w]=v==null?null:(v-F0)/(w/1000)});
+    const pw=c.pr/1000;let pr=-Infinity,prT=null;for(let i=i0;i<=ip;i++){const v=gfInterp(t,f,t[i]+pw);if(v==null)break;const q=(v-f[i])/pw;if(q>pr){pr=q;prT=t[i]}}
+    const imp=w=>{const dt=Math.min(1/fs,.001);let a=0;for(let q=0;q<w/1000;q+=dt){const v=gfInterp(t,f,t0+q);if(v==null)return null;a+=(v-base)*dt}return a};
+    const pre=Array.from(f.slice(Math.max(lim,i0-Math.round(.3*fs)),i0));const flags=[];
+    if(pre.length&&Math.min(...pre)<base-Math.max(3*sd,5))flags.push("Contramovimiento previo");
+    if(t[en]-t0<2)flags.push("Contracción menor a 2 s");if(s.man[j]!=null)flags.push("Inicio manual");
+    return{j,lim,st,en,i0,auto,ip,base,sd,thr,t0,pk:f[ip]-(c.net?base:0),tpk:t[ip]-t0,R,pr:isFinite(pr)?pr:null,prT,i100:imp(100),i200:imp(200),flags,inc:s.inc[j]!==false}});
+  const inc=s.att.filter(a=>a.inc),key=c.best==="r100"?(a=>a.R[100]??-1):(a=>a.pk);
+  s.best=inc.length?inc.reduce((a,b)=>key(b)>key(a)?b:a):null;if(s.sel>=s.att.length)s.sel=0}
+function gfRun(){if(!S.gf)return;gfAnalyze(S.gf.sides.D);gfAnalyze(S.gf.sides.I)}
+function gfCollect(){const G=S.gf;if(!G)return;const v=id=>{const el=document.getElementById(id);return el?el.value:null};
+  [["gf-date","date"],["gf-mass","mass"],["gf-d","d"],["gf-ang","ang"]].forEach(([id,k])=>{const x=v(id);if(x!=null)G[k]=x})}
+
+/* ----- Vista ----- */
+function vGForce(){const G=S.gf;const p=S.patients.find(x=>x.id===G.pid)||{};const t=T[G.tid]||{n:"Test"};const mass=num(G.mass),d=num(G.d);
+  const ev=G.eid?S.evals.find(x=>x.id===G.eid):S.evals.find(x=>x.pid===G.pid&&x.date===G.date);
+  const sideBox=sd=>{const s=G.sides[sd],[lab,col]=GF_SIDES[sd],g=s.sig;
+    return`<div class="gfdrop drop" id="gfdrop-${sd}" data-sd="${sd}" style="--sc:${col}">
+      <div class="row between" style="width:100%"><strong class="gfsd"><span class="gfdot"></span>Lado ${lab.toLowerCase()}</strong><button type="button" class="btn sm" data-act="pick" data-id="gfFile${sd}">⇪ CSV de G-Force</button><input id="gfFile${sd}" type="file" class="vh" accept=".csv,.txt,.tsv,text/csv,text/plain"></div>
+      <div class="small muted" style="text-align:left;width:100%">${s.err?`<span style="color:var(--bad)">${esc(s.err)}</span>`:s.raw?`<b style="color:var(--fg)">${esc(s.file)}</b> · ${gfN(g.fs)} Hz · ${gfN(g.t[g.t.length-1],1)} s · ${s.att.length} contracci${s.att.length===1?"ón":"ones"}${g.pol==="-1"?" · polaridad invertida":""}${s.best?` · mejor: <b style="color:var(--fg)">${gfN(s.best.pk)} N</b>`:""}`:"Arrastra aquí el archivo o elígelo."}</div>
+      ${s.raw?`<div class="gfcols"><label class="f">Tiempo<select class="gfSel" data-sd="${sd}" data-k="ti"><option value="-1"${s.ti<0?" selected":""}>Sin tiempo (usar Hz)</option>${s.raw.names.map((n,j)=>`<option value="${j}"${j===s.ti?" selected":""}>${esc(n)}</option>`).join("")}</select></label><label class="f">Fuerza<select class="gfSel" data-sd="${sd}" data-k="fi">${s.raw.names.map((n,j)=>`<option value="${j}"${j===s.fi?" selected":""}>${esc(n)}</option>`).join("")}</select></label><label class="f">Polaridad<select class="gfSel" data-sd="${sd}" data-k="pol">${[["auto","Auto"],["1","Normal"],["-1","Invertida"]].map(([k,l])=>`<option value="${k}"${s.pol===k?" selected":""}>${l}</option>`).join("")}</select></label></div>`:""}
+    </div>`};
+  const s=G.sides[G.cur],a=s.att[s.sel];
+  const lowFs=["D","I"].map(k=>G.sides[k].sig).filter(g=>g&&g.fs<500);
+  const kp=(v,l,big)=>`<div class="gfk${big?" big":""}"><b>${v}</b><span>${l}</span></div>`;
+  const att=s.att.length?`<div class="tablewrap"><table class="rtab gftab"><thead><tr><th>Intento</th><th>Usar</th><th>Pico N</th><th>RFD 0–100</th><th>RFD 0–200</th><th>RFD pico</th><th>Imp 0–200</th><th>Avisos</th></tr></thead><tbody>${s.att.map((x,j)=>`<tr data-act="gfAtt" data-id="${j}" class="${j===s.sel?"on":""}"><td><b>${j+1}</b>${s.best===x?" ★":""}</td><td><input type="checkbox" class="gfInc" data-j="${j}" ${x.inc?"checked":""} aria-label="Usar intento ${j+1}"></td><td><b>${gfN(x.pk)}</b></td><td>${gfN(x.R[100])}</td><td>${gfN(x.R[200])}</td><td>${gfN(x.pr)}</td><td>${gfN(x.i200,1)}</td><td class="small muted" style="white-space:normal">${esc(x.flags.join(" · "))}</td></tr>`).join("")}</tbody></table></div><p class="small muted" style="margin:0">RFD en N/s · impulso en N·s · ★ mejor intento (se guarda ese)</p>`:"";
+  const A=G.sides.I.best,B=G.sides.D.best;const ref=p.aff==="D"?"I":p.aff==="I"?"D":"D";const intS=ref==="D"?"I":"D";
+  const MET=[["Fuerza pico","N",x=>x.pk,0],...(mass?[["Fuerza relativa","N/kg",x=>x.pk/mass,2]]:[]),...(d?[["Torque","N·m",x=>x.pk*d,1]]:[]),["RFD 0–100 ms","N/s",x=>x.R[100],0],["RFD 0–200 ms","N/s",x=>x.R[200],0],["RFD pico","N/s",x=>x.pr,0],["Impulso 0–200 ms","N·s",x=>x.i200,1]];
+  const cmp=(A||B)?MET.map(([l,u,fn,dd])=>{const vi=A?fn(A):null,vd=B?fn(B):null,mx=Math.max(vi||0,vd||0)||1;const by={I:vi,D:vd};const lsi=by[intS]!=null&&by[ref]?100*by[intS]/by[ref]:null;
+    const bar=(v,c)=>v==null?'<span class="muted small">–</span>':`<span class="gfbar" style="width:${Math.max(14,100*v/mx)}%;background:${c}">${gfN(v,dd)}</span>`;
+    return`<div class="gfcr"><div class="lb">${l}<small>${u}</small></div><div>${bar(vd,GF_SIDES.D[1])}</div><div>${bar(vi,GF_SIDES.I[1])}</div><div class="ls${lsi!=null&&lsi<90?" lo":""}">${lsi==null?"–":gfN(lsi)+"%"}</div></div>`}).join(""):"";
+  const any=G.mode==="pdf"?G.pdfs.some(x=>x.best):(G.sides.D.best||G.sides.I.best);
+  const evx=G.eid?S.evals.find(x=>x.id===G.eid):S.evals.find(x=>x.pid===G.pid&&x.date===G.date);
+  return`<section class="stack gf">
+   <button class="btn ghost" data-act="gfCancel" style="align-self:flex-start">‹ ${esc(pName(p))}</button>
+   <div><div class="eyebrow">Célula de carga G-Force</div><h1>Fuerza isométrica</h1><p class="muted" style="margin:4px 0 0">Sube el informe PDF que entrega el G-Force RFD Analyzer. Se guarda lo esencial del mejor intento en la evaluación, junto a My Jump Lab.</p></div>
+   <div class="gfseg gfmode" role="group" aria-label="Tipo de archivo">${[["pdf","Informe PDF"],["csv","Curva CSV"]].map(([k,l])=>`<button type="button" data-act="gfMode" data-id="${k}" aria-pressed="${G.mode===k}">${l}</button>`).join("")}</div>
+   <div class="card gfform">
+     <label class="f">Test<select id="gf-tid">${gfTests().map(k=>`<option value="${k}"${k===G.tid?" selected":""}>${esc(T[k].n)}</option>`).join("")}</select></label>
+     <label class="f">Fecha${G.eid?`<input value="${fdate(G.date)}" disabled>`:`<input id="gf-date" type="date" value="${esc(G.date)}">`}</label>
+     <label class="f">Masa (kg)<input id="gf-mass" inputmode="decimal" value="${esc(G.mass)}"></label>
+     <label class="f">Brazo de palanca d (m)<input id="gf-d" inputmode="decimal" placeholder="opcional" value="${esc(G.d)}"></label>
+     <label class="f">Ángulo (°)<input id="gf-ang" inputmode="numeric" placeholder="ej. 60" value="${esc(G.ang)}"></label>
+   </div>
+   ${G.prefDate?`<p class="small muted" style="margin:-6px 0 0">Ángulo y d tomados de la medición del ${fdate(G.prefDate)}: mantenlos iguales para poder comparar.</p>`:""}
+   ${G.mode==="pdf"?vGfPdf(p)+gfSaveRow(any,evx):vGfCsv(p,sideBox,s,a,lowFs,kp,att,cmp,intS,ref,any)}
+  </section>`}
+const gfSaveRow=(any,ev)=>`<div class="row"><button class="btn primary" data-act="gfSave" ${any&&!S.busy?"":"disabled"}>${S.busy==="gf"?'<span class="spin"></span>Guardando…':ev?`Agregar a la evaluación del ${fdate(ev.date)}`:`Guardar como evaluación del ${fdate(S.gf.date)}`}</button><button class="btn" data-act="gfCancel">Cancelar</button>${msgBox()}</div>`;
+function vGfCsv(p,sideBox,s,a,lowFs,kp,att,cmp,intS,ref,any){const G=S.gf;const mass=num(G.mass),d=num(G.d);
+  const evx=G.eid?S.evals.find(x=>x.id===G.eid):S.evals.find(x=>x.pid===G.pid&&x.date===G.date);
+  return`<p class="small muted" style="margin:0">Si exportas la señal cruda (tiempo y fuerza) en CSV, aquí se calcula todo desde la curva.</p>
+   <div class="gfload">${sideBox("D")}${sideBox("I")}</div>
+   ${lowFs.length?`<div class="note warn">El registro viene a ~${gfN(lowFs[0].fs)} Hz. Con menos de 500 Hz el RFD de ventanas cortas y el RFD pico son poco confiables: compara sobre todo fuerza pico y RFD 0–100/0–200 ms, siempre con el mismo equipo y montaje.</div>`:""}
+   ${any||s.raw?`<div class="card stack">
+     <div class="row between"><h2 style="margin:0">Curva fuerza-tiempo</h2><div class="gfseg" role="group" aria-label="Lado">${["D","I"].map(k=>`<button type="button" data-act="gfSide" data-id="${k}" aria-pressed="${k===G.cur}" style="--sc:${GF_SIDES[k][1]}"><span class="gfdot"></span>${GF_SIDES[k][0]}</button>`).join("")}</div></div>
+     ${a?`<div class="gfgrid"><div><svg id="gfZ" class="gfz" role="img" aria-label="Curva del intento ${s.sel+1}"></svg><svg id="gfO" class="gfo" role="img" aria-label="Registro completo; toca una contracción para elegirla"></svg>
+       <div class="row" style="gap:8px;margin-top:6px"><span class="small muted">Toca la curva para fijar el inicio a mano.</span>${s.man[a.j]!=null?`<button class="btn sm" data-act="gfAuto">Volver al inicio automático</button>`:""}</div></div>
+       <div class="gfkp">${kp(gfN(a.pk),"Fuerza pico (N)",1)}${kp(gfN(a.R[100]),"RFD 0–100 ms (N/s)",1)}${kp(mass?gfN(a.pk/mass,2):"–","N/kg")}${kp(d?gfN(a.pk*d,1):"–","Torque (N·m)")}${kp(gfN(a.R[200]),"RFD 0–200 ms (N/s)")}${kp(gfN(a.pr),"RFD pico (N/s)")}${kp(gfN(a.i200,1),"Impulso 0–200 ms (N·s)")}${kp(gfN(a.tpk*1000),"Tiempo a pico (ms)")}
+         <div class="small muted" style="grid-column:1/-1">Pretensión ${gfN(a.base)} N · ruido ±${gfN(a.sd,1)} N</div></div></div>${att}`:`<div class="empty">No se detectaron contracciones en este lado. Revisa la columna de fuerza o la polaridad.</div>`}
+   </div>`:""}
+   ${any?`<div class="card stack"><div class="row between"><h2 style="margin:0">Derecho vs izquierdo</h2><span class="small muted">LSI = ${GF_SIDES[intS][0].toLowerCase()} / ${GF_SIDES[ref][0].toLowerCase()}${p.aff?" (afectado / sano)":""}</span></div>
+     <div class="gfgrid"><div class="gfcmp">${cmp}</div><svg id="gfV" class="gfv" role="img" aria-label="Curvas superpuestas de ambos lados"></svg></div></div>`:""}
+   <details class="card" ${G.adv?"open":""} id="gfAdv"><summary style="cursor:pointer;font-weight:600">Ajustes de análisis</summary>
+     <div class="gfform" style="margin-top:10px">
+       <label class="f">Filtro pasa bajos (Hz)<input class="gfCfg" data-k="fc" inputmode="numeric" value="${gfCfg.fc}"></label>
+       <label class="f">Criterio de inicio<select class="gfCfg" data-k="on">${[["sd","Basal + k × DE"],["abs","Basal + N fijos"],["pct","Basal + % del pico"]].map(([k,l])=>`<option value="${k}"${gfCfg.on===k?" selected":""}>${l}</option>`).join("")}</select></label>
+       <label class="f">${gfCfg.on==="sd"?"k":gfCfg.on==="abs"?"Umbral (N)":"Porcentaje (%)"}<input class="gfCfg" data-k="val" inputmode="decimal" value="${gfCfg.val}"></label>
+       <label class="f">Ventana RFD pico (ms)<input class="gfCfg" data-k="pr" inputmode="numeric" value="${gfCfg.pr}"></label>
+       <label class="f">Fuerza<select class="gfCfg" data-k="net"><option value="1"${gfCfg.net?" selected":""}>Neta (resta pretensión)</option><option value="0"${gfCfg.net?"":" selected"}>Bruta</option></select></label>
+       <label class="f">Mejor intento por<select class="gfCfg" data-k="best"><option value="pk"${gfCfg.best==="pk"?" selected":""}>Fuerza pico</option><option value="r100"${gfCfg.best==="r100"?" selected":""}>RFD 0–100 ms</option></select></label>
+       <label class="f">Hz si el archivo no trae tiempo<input class="gfCfg" data-k="fs" inputmode="numeric" value="${gfCfg.fs}"></label>
+     </div>
+     <p class="small muted">RFD = ΔF/Δt desde el inicio (no es potencia). RFD pico: mayor pendiente en la ventana móvil. Impulso: área neta bajo la curva. Torque = F × d.</p></details>
+   ${gfSaveRow(any,evx)}`}
+
+/* ----- Gráficos (se dibujan tras render, al ancho real) ----- */
+const gfSc=(d0,d1,r0,r1)=>v=>r0+(v-d0)/((d1-d0)||1)*(r1-r0);
+function gfTicks(a,b,n){const st=Math.pow(10,Math.floor(Math.log10(((b-a)/n)||1)));const m=[1,2,5,10].find(k=>(b-a)/(st*k)<=n)*st;const o=[];for(let v=Math.ceil(a/m)*m;v<=b+1e-9;v+=m)o.push(+v.toFixed(6));return o}
+function gfCss(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#888"}
+function gfLines(svg,ser,x0,x1,o){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return null;const ys=ser.flatMap(s=>s.p.map(p=>p[1]));if(!ys.length){svg.innerHTML="";return null}
+  const y0=Math.min(0,...ys),y1=Math.max(...ys)*1.08,m={l:46,r:10,t:16,b:26},X=gfSc(x0,x1,m.l,W-m.r),Y=gfSc(y0,y1,H-m.b,m.t),mut=gfCss("--muted"),line=gfCss("--line");
+  let g=gfTicks(y0,y1,4).map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${line}"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="${mut}">${gfN(v)}</text>`).join("");
+  let lx=-99;(o.marks||[]).forEach(v=>{g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="${mut}" stroke-dasharray="3 4" opacity=".55"/>`;if(X(v)-lx>=30){g+=`<text x="${X(v)}" y="${H-m.b+15}" text-anchor="middle" font-size="11" fill="${mut}">${v}</text>`;lx=X(v)}});
+  g+=`<text x="${W-m.r}" y="${H-3}" text-anchor="end" font-size="11" fill="${mut}">ms</text><text x="${m.l}" y="${m.t-5}" font-size="11" fill="${mut}">N</text>`;
+  g+=o.pre?o.pre(X,Y,m,W,H):"";
+  ser.forEach(s=>g+=`<polyline fill="none" stroke="${s.col}" stroke-width="2.3" stroke-linejoin="round" points="${s.p.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}"/>`);
+  g+=o.post?o.post(X,Y,m,W,H):"";svg.innerHTML=g;return{X,Y,m,W,x0,x1}}
+function gfCurve(s,a,x0=-100,x1=1500,step=10){const{t,f}=s.sig,ref=gfCfg.net?a.base:0,o=[];for(let ms=x0;ms<=x1;ms+=step){const v=gfInterp(t,f,a.t0+ms/1000);if(v==null)break;o.push([ms,Math.round((v-ref)*10)/10])}return o}
+function gfDraw(){const G=S.gf;if(!G)return;const s=G.sides[G.cur],a=s.att[s.sel],col=GF_SIDES[G.cur][1];
+  const z=document.getElementById("gfZ");
+  if(z&&a){const{t,f}=s.sig,ref=gfCfg.net?a.base:0,x1=a.tpk<.9?Math.max(600,a.tpk*1000+300):1000,p=[];
+    for(let i=Math.max(0,a.i0-Math.round(.4*s.sig.fs));i<t.length;i++){const x=(t[i]-a.t0)*1000;if(x<-300)continue;if(x>x1)break;p.push([x,f[i]-ref])}
+    const nv=gfCss("--navy");
+    z._m=gfLines(z,[{col,p}],-300,x1,{marks:[50,100,150,200,250],
+      pre:(X,Y,m)=>{const ar=p.filter(q=>q[0]>=0&&q[0]<=200);const b=Y(Math.max(Math.min(0,...p.map(q=>q[1])),a.base-ref));return(ar.length?`<path d="M${X(0)},${b} ${ar.map(q=>`L${X(q[0])},${Y(q[1])}`).join(" ")} L${X(ar[ar.length-1][0])},${b}Z" fill="${col}" opacity=".16"/>`:"")+`<line x1="${m.l}" x2="${X(x1)}" y1="${Y(a.thr-ref)}" y2="${Y(a.thr-ref)}" stroke="${gfCss("--muted")}" stroke-dasharray="6 4"/>`},
+      post:(X,Y,m,W,H)=>{let g="";if(a.prT!=null&&a.pr!=null){const tx=(a.prT-a.t0)*1000,fy=gfInterp(t,f,a.prT)-ref,dx=60;g+=`<line x1="${X(tx-dx/2)}" y1="${Y(fy-a.pr*dx/2000)}" x2="${X(tx+dx/2)}" y2="${Y(fy+a.pr*dx/2000)}" stroke="${nv}" stroke-width="3" stroke-linecap="round"/><text x="${X(tx+dx/2)+5}" y="${Y(fy+a.pr*dx/2000)+4}" font-size="11" font-weight="700" fill="${gfCss("--fg")}">RFD pico</text>`}
+        const px=Math.min(a.tpk*1000,x1),pin=px<x1;g+=`${pin?`<circle cx="${X(px)}" cy="${Y(a.pk)}" r="4.5" fill="${col}"/>`:""}<text x="${pin?X(px):W-m.r}" y="${Y(a.pk)-8}" text-anchor="${pin?"middle":"end"}" font-size="12" font-weight="800" fill="${gfCss("--fg")}">${pin?"":"pico "}${gfN(a.pk)} N${pin?"":` a ${gfN(a.tpk,1)} s`}</text>`;
+        g+=`<line x1="${X(0)}" x2="${X(0)}" y1="${m.t}" y2="${H-m.b}" stroke="${col}" stroke-width="2"/><circle cx="${X(0)}" cy="${Y(f[a.i0]-ref)}" r="4.5" fill="${gfCss("--surface")}" stroke="${col}" stroke-width="2.5"/>`;return g}})}
+  const o=document.getElementById("gfO");
+  if(o&&s.sig){const W=o.clientWidth,H=o.clientHeight,{t,f}=s.sig,n=t.length,st=Math.max(1,Math.floor(n/(W*2)));let mn=Infinity,mx=-Infinity;for(const v of f){if(v<mn)mn=v;if(v>mx)mx=v}
+    const X=gfSc(0,t[n-1],4,W-4),Y=gfSc(mn,mx*1.15,H-16,6);let g="";
+    s.att.forEach((x,j)=>{const a1=X(t[x.i0]),a2=X(t[x.en]);g+=`<rect x="${a1}" y="0" width="${Math.max(4,a2-a1)}" height="${H-14}" rx="4" fill="${col}" opacity="${j===s.sel?.22:.08}"/><text x="${(a1+a2)/2}" y="${H-2}" text-anchor="middle" font-size="11" font-weight="${j===s.sel?800:400}" fill="${gfCss("--fg")}">${j+1}${x.inc?"":" ✕"}</text>`});
+    let pl="";for(let i=0;i<n;i+=st)pl+=X(t[i]).toFixed(1)+","+Y(f[i]).toFixed(1)+" ";g+=`<polyline fill="none" stroke="${col}" stroke-width="1.3" points="${pl}"/>`;o.innerHTML=g}
+  const v=document.getElementById("gfV");
+  if(v){const ser=["D","I"].filter(k=>G.sides[k].best).map(k=>({col:GF_SIDES[k][1],p:gfCurve(G.sides[k],G.sides[k].best,-100,1000,5)}));
+    gfLines(v,ser,-100,1000,{marks:[0,200,400,600,800],pre:(X,Y,m,W,H)=>`<rect x="${X(0)}" y="${m.t}" width="${X(200)-X(0)}" height="${H-m.b-m.t}" fill="${gfCss("--muted")}" opacity=".08"/>`})}}
+/* Curvas guardadas en la evaluación */
+function vGfEval(e){if(!e.gf||!Object.keys(e.gf).length)return"";
+  return`<div class="card stack"><div class="row between"><div><div class="eyebrow">Célula de carga G-Force</div><h2 style="margin:0">Curvas fuerza-tiempo</h2></div><span class="small muted"><span class="gfdot" style="--sc:${GF_SIDES.D[1]}"></span>Derecho <span class="gfdot" style="--sc:${GF_SIDES.I[1]};margin-left:8px"></span>Izquierdo</span></div>
+    <div class="gfecards">${Object.entries(e.gf).map(([tid,o])=>`<div><strong class="small">${esc((T[tid]||{}).n||tid)}</strong><div class="small muted">${[o.ang?o.ang+"°":"",o.d?"d = "+String(o.d).replace(".",",")+" m":"",o.fs?"~"+gfN(o.fs)+" Hz":""].filter(Boolean).join(" · ")}</div>${o.curves?`<svg class="gfv" data-gfe="${esc(e.id)}" data-tid="${esc(tid)}" role="img" aria-label="Curvas de ${esc((T[tid]||{}).n||tid)}"></svg>`:""}${o.att?gfAttTable(o.att):""}</div>`).join("")}</div></div>`}
+function gfAttTable(att){const lab={D:"Der.",I:"Izq.",B:"Bilat."};
+  return`<div class="tablewrap" style="margin-top:6px"><table class="rtab gftab"><thead><tr><th>Intento</th><th>Fuerza N</th><th>RFD 0–100</th><th>RFD 0–200</th><th>Imp 0–250</th></tr></thead><tbody>${Object.entries(att).map(([sd,l])=>l.map(a=>`<tr class="${a.best?"on":""}" style="${a.inc?"":"opacity:.5"}"><td>${Object.keys(att).length>1||sd!=="B"?lab[sd]+" ":""}#${a.n}${a.best?" ★":""}${a.dup?" <span class='small muted'>duplicado</span>":!a.inc?" <span class='small muted'>no usado</span>":""}</td><td><b>${gfN(a.f,1)}</b></td><td>${gfN(a.r100)}</td><td>${gfN(a.r200)}</td><td>${gfN(a.i,2)}</td></tr>`).join("")).join("")}</tbody></table></div>`}
+function gfDrawEval(){document.querySelectorAll("svg[data-gfe]").forEach(svg=>{const e=S.evals.find(x=>x.id===svg.dataset.gfe);const o=e&&e.gf&&e.gf[svg.dataset.tid];if(!o||!o.curves)return;
+  const ser=["D","I"].filter(k=>o.curves[k]&&o.curves[k].length).map(k=>({col:GF_SIDES[k][1],p:o.curves[k].filter(q=>q[0]<=1000)}));
+  gfLines(svg,ser,-100,1000,{marks:[0,200,400,600,800],pre:(X,Y,m,W,H)=>`<rect x="${X(0)}" y="${m.t}" width="${X(200)-X(0)}" height="${H-m.b-m.t}" fill="${gfCss("--muted")}" opacity=".08"/>`})})}
+function gfAfterRender(){if(S.gf)gfDraw();gfDrawEval()}
+window.addEventListener("resize",()=>{clearTimeout(window.__gfR);window.__gfR=setTimeout(gfAfterRender,120)});
+
+/* ----- Guardar ----- */
+async function gfSave(){gfCollect();const G=S.gf;const t=T[G.tid];const mass=num(G.mass),d=num(G.d);if(!G.eid&&!G.date){setMsg("Elige la fecha de la evaluación.",true);return}
+  const rows=[],curves={};let fs=null;
+  ["D","I"].forEach(sd=>{const s=G.sides[sd],a=s.best;if(!a)return;const n=s.att.filter(x=>x.inc).length;fs=s.sig.fs;
+    const R=(metric,v,unit,dd)=>{if(v==null||!isFinite(v))return;rows.push({tid:G.tid,test:t.n,metric,side:sd,value:String(Math.round(v*10**dd)/10**dd),unit,src:"G-Force",note:`Mejor de ${n} intento${n===1?"":"s"}`})};
+    R("Fuerza",a.pk,"N",0);if(mass)R("Fuerza relativa",a.pk/mass,"N/kg",2);if(d){R("Torque",a.pk*d,"N·m",1);if(mass)R("Torque relativo",a.pk*d/mass,"N·m/kg",2)}
+    R("RFD 0–100 ms",a.R[100],"N/s",0);R("RFD 0–200 ms",a.R[200],"N/s",0);R("RFD pico",a.pr,"N/s",0);R("Impulso 0–200 ms",a.i200,"N·s",1);
+    curves[sd]=gfCurve(s,a)});
+  if(!rows.length){setMsg("Carga al menos un lado con una contracción válida.",true);return}
+  const ex=G.eid?S.evals.find(x=>x.id===G.eid):S.evals.find(x=>x.pid===G.pid&&x.date===G.date);
+  const setupTxt=`G-Force · ${t.n}${G.ang?` a ${G.ang}°`:""}${d?` · d = ${String(G.d).replace(".",",")} m`:""}`;
+  const old=ex&&ex.ctx&&ex.ctx.setup?ex.ctx.setup:"";const setup=old?(old.includes(setupTxt)?old:old+" · "+setupTxt):setupTxt;
+  const gf={[G.tid]:{ang:G.ang||"",d:G.d||"",fs:fs?Math.round(fs):null,net:gfCfg.net,filt:Math.round(Math.min(gfCfg.fc,(fs||1e4)*.45)),onset:gfCfg.on+":"+gfCfg.val,curves}};
+  const doc={created:Date.now(),ctx:{setup},date:ex?ex.date:G.date,files:[],folder:"",mass:G.mass||"",pid:G.pid,report:null,rows,tipo:"",gf};
+  const id=ex?ex.id:uidgen();S.busy="gf";render();
+  try{await put("e",id,ex?mergeEvalDoc(ex,doc):doc);S.gf=null;S.busy=null;S.pid=doc.pid;S.eid=id;S.toast=`Resultados G-Force de ${t.n} guardados (${rows.length} valores).`;render();window.scrollTo(0,0)}
+  catch(err){S.busy=null;render();setMsg(errText(err),true)}}
+
+/* ----- Informe PDF del "GARRIDO G-Force RFD Analyzer" ----- */
+async function gfPdfLines(file){const lib=window.pdfjsLib;if(!lib)throw new Error("el lector de PDF no cargó; revisa la conexión");
+  try{lib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"}catch(e){}
+  const pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;const out=[];
+  for(let i=1;i<=Math.min(pdf.numPages,30);i++){const tc=await(await pdf.getPage(i)).getTextContent();const rows=[];
+    tc.items.forEach(it=>{const s=String(it.str||"").trim();if(!s)return;const y=it.transform[5],x=it.transform[4];let r=rows.find(q=>Math.abs(q.y-y)<3);if(!r){r={y,it:[]};rows.push(r)}r.it.push({x,s})});
+    rows.sort((a,b)=>b.y-a.y).forEach(r=>out.push(r.it.sort((a,b)=>a.x-b.x).map(o=>o.s)))}
+  return out}
+const gfNum=s=>{const n=Number(String(s).replace(",","."));return isFinite(n)?n:null};
+function gfPdfParse(lines){
+  const J=t=>t.join(" ").replace(/\s+/g," ").trim();
+  const field=k=>{const l=lines.find(t=>t[0]===k&&t.length>1);return l?J(l.slice(1)):""};
+  if(!lines.some(t=>/G-FORCE|RFD Analyzer/i.test(J(t))))throw new Error("no parece un informe del G-Force RFD Analyzer");
+  const meta={nombre:field("Nombre").replace(/[·🚩]/gu," ").replace(/\s+/g," ").trim(),peso:gfNum(field("Peso").replace(/kg/i,"")),prueba:field("Prueba"),lado:field("Lado evaluado"),
+    pos:field("Posición prueba"),fecha:field("Fecha"),onset:field("Onset"),filtro:field("Filtro"),dur:gfNum(field("Duración").replace(/s$/,""))};
+  const full=lines.map(J).find(l=>/^Modo:/.test(l)&&/Posición:/.test(l));
+  if(full){const m=full.match(/Posición:\s*(.*?)\s*(?:Movimiento:|$)/);if(m)meta.pos=m[1].replace(/[|\s]+$/,"").trim();const mv=full.match(/Movimiento:\s*(\S+)/);if(mv)meta.mov=mv[1]}
+  const att=new Map();
+  lines.forEach(t=>{if(!/^#\d+$/.test(t[0]))return;const n=+t[0].slice(1);const nums=t.slice(1).map(gfNum);
+    if(nums[0]!=null&&nums.slice(0,10).every(v=>v!=null)){const v=nums;const a=att.get(n)||{n};
+      Object.assign(a,{fmax:v[0],rel:v[1],base:v[2],fneta:v[3],rfdmax:v[4],imp250:v[6],impop:v[7],onset:v[8],tpk:v[9],modo:J(t.slice(11))});att.set(n,a)}
+    else if(nums[0]==null){const tail=nums.filter(v=>v!=null);if(tail.length>=7){const w=tail.slice(-7);const a=att.get(n)||{n};Object.assign(a,{w:{50:w[1],100:w[2],150:w[3],200:w[4]}});att.set(n,a)}}});
+  const list=[...att.values()].filter(a=>a.fmax!=null).sort((a,b)=>a.n-b.n);
+  if(!list.length)throw new Error("no encontré la tabla de intentos");
+  /* intentos duplicados: misma fila exacta → se usa solo el primero */
+  const seen=new Set();list.forEach(a=>{const k=[a.fmax,a.base,a.rfdmax,a.imp250,a.onset,a.tpk].join("|");a.dup=seen.has(k);seen.add(k);a.inc=!a.dup;a.flags=[];
+    if(a.dup)a.flags.push("Duplicado");
+    if(meta.dur&&a.onset!=null&&a.tpk!=null&&a.onset+a.tpk>meta.dur-.3)a.flags.push("Pico al final del registro");
+    if(a.w&&a.w[50]===0)a.flags.push("RFD 0–50 ms = 0 (pocas muestras)")});
+  const side=/der/i.test(meta.lado)?"D":/izq/i.test(meta.lado)?"I":"";
+  const m=String(meta.fecha).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);const date=m?`${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`:"";
+  return{meta,att:list,side,date}}
+function gfPdfBest(x){const inc=x.att.filter(a=>a.inc);x.best=inc.length?inc.reduce((a,b)=>b.fmax>a.fmax?b:a):null;
+  const f=inc.map(a=>a.fmax);if(f.length>1){const m=f.reduce((a,b)=>a+b,0)/f.length,sd=Math.sqrt(f.reduce((a,b)=>a+(b-m)**2,0)/(f.length-1));x.cv=100*sd/m}else x.cv=null}
+function gfMatchTest(name){const n=normKey(name);if(!n)return null;const ks=gfTests();
+  return ks.find(k=>normKey(T[k].n)===n)||ks.find(k=>normKey(T[k].n).includes(n)||n.includes(normKey(T[k].n).split(" (")[0]))||
+    (/squat|sentadilla/.test(n)?ks.find(k=>/squat|sentadilla/.test(normKey(T[k].n))):null)||(/aduc/.test(n)?"add_iso":/abduc/.test(n)?"abd_iso":/cuadri|extension de rodilla/.test(n)?"q_iso":/isquio|flexion de rodilla/.test(n)?"h_iso":/plantar|soleo|gemelo/.test(n)?"pf_iso":null)}
+async function gfAddPdfs(files){const G=S.gf;setMsg("Leyendo informe…");
+  for(const file of files){try{const r=gfPdfParse(await gfPdfLines(file));const x={id:uidgen(),file,name:file.name,...r};gfPdfBest(x);
+      const tid=gfMatchTest(r.meta.prueba);x.tid=tid||G.tid;x.unknownTest=!tid;
+      if(!G.pdfs.length){if(tid)G.tid=tid;if(!G.eid&&x.date)G.date=x.date;if(r.meta.peso){if(num(G.mass)&&num(G.mass)!==r.meta.peso)S.toast=`Se usó la masa del informe (${String(r.meta.peso).replace(".",",")} kg) en vez de la de la ficha (${G.mass} kg).`;G.mass=String(r.meta.peso)}if(!G.ang){const a=String(r.meta.pos).match(/rodilla\s*(\d+)/i);if(a)G.ang=a[1]}}
+      G.pdfs.push(x)}
+    catch(e){setMsg(`${file.name}: ${e.message}`,true);render();return}}
+  S.msg="";render()}
+function vGfPdf(p){const G=S.gf;const mass=num(G.mass),d=num(G.d);
+  const card=x=>{const b=x.best;const sl=x.side;
+    return`<div class="card stack gfpc">
+      <div class="row between"><div><strong>${esc(x.meta.prueba||"Prueba")}</strong> <span class="small muted">· ${esc(x.name)}</span><div class="small muted">${esc([x.meta.fecha,x.meta.pos,x.meta.onset?"inicio "+x.meta.onset:"",x.meta.filtro?"filtro "+x.meta.filtro:""].filter(Boolean).join(" · "))}</div></div>
+        <div class="row" style="gap:6px"><label class="f" style="min-width:130px">Lado<select class="gfPSide" data-id="${x.id}">${[["","Bilateral"],["D","Derecho"],["I","Izquierdo"]].map(([k,l])=>`<option value="${k}"${sl===k?" selected":""}>${l}</option>`).join("")}</select></label><button class="btn sm ghost" data-act="gfPDel" data-id="${x.id}" aria-label="Quitar informe">Quitar</button></div></div>
+      ${x.unknownTest?`<div class="note warn">El informe dice “${esc(x.meta.prueba)}”, que no está en el catálogo: se guardará como <b>${esc(T[G.tid].n)}</b>. Cambia el test arriba si corresponde.</div>`:""}
+      ${b?`<div class="gfkp gfkp4">${[["Fuerza máxima",gfN(b.fmax,1),"N",1],["Fuerza relativa",mass?gfN(b.fmax/mass,2):gfN(b.rel,2),"N/kg",1],["RFD 0–100 ms",gfN(b.w&&b.w[100]),"N/s"],["RFD 0–200 ms",gfN(b.w&&b.w[200]),"N/s"],["Impulso 0–250 ms",gfN(b.imp250,2),"N·s"],...(d?[["Torque",gfN(b.fmax*d,1),"N·m"]]:[]),["Variación entre intentos",x.cv==null?"–":gfN(x.cv,1)+"%","CV fuerza"]].map(([l,v,u,big])=>`<div class="gfk${big?" big":""}"><b>${v}</b><span>${l} · ${u}</span></div>`).join("")}</div>`:`<div class="empty">Ningún intento marcado.</div>`}
+      <div class="tablewrap"><table class="rtab gftab"><thead><tr><th>Intento</th><th>Usar</th><th>Fuerza máx N</th><th>RFD 0–100</th><th>RFD 0–200</th><th>Imp 0–250</th><th>T. pico s</th><th>Avisos</th></tr></thead><tbody>${x.att.map(a=>`<tr class="${b===a?"on":""}"><td><b>#${a.n}</b>${b===a?" ★":""}</td><td><input type="checkbox" class="gfPInc" data-id="${x.id}" data-n="${a.n}" ${a.inc?"checked":""} aria-label="Usar intento ${a.n}"></td><td><b>${gfN(a.fmax,1)}</b></td><td>${gfN(a.w&&a.w[100])}</td><td>${gfN(a.w&&a.w[200])}</td><td>${gfN(a.imp250,2)}</td><td>${gfN(a.tpk,2)}</td><td class="small muted" style="white-space:normal">${esc(a.flags.join(" · "))}</td></tr>`).join("")}</tbody></table></div>
+    </div>`};
+  const byS=k=>G.pdfs.find(x=>x.side===k&&x.best);const D=byS("D"),I=byS("I");
+  let lsi="";if(D&&I){const ref=p.aff==="D"?I:D,int=ref===D?I:D,lab=int===D?"derecho/izquierdo":"izquierdo/derecho";const L=(f)=>{const a=f(int.best),c=f(ref.best);return a!=null&&c?gfN(100*a/c)+"%":"–"};
+    lsi=`<div class="note">Simetría (${lab}${p.aff?", afectado/sano":""}): fuerza máxima <b>${L(a=>a.fmax)}</b> · RFD 0–200 ms <b>${L(a=>a.w&&a.w[200])}</b></div>`}
+  return`<div class="drop gfpdrop" id="gfpdrop"><strong>Informe PDF del G-Force</strong><span class="small muted">Uno por prueba. Si mides cada lado por separado, sube los dos.</span><button type="button" class="btn sm primary" data-act="pick" data-id="gfPdf">⇪ Elegir PDF</button><input id="gfPdf" type="file" class="vh" multiple accept=".pdf,application/pdf"></div>
+    ${G.pdfs.map(card).join("")}${lsi}
+    ${G.pdfs.length?`<p class="small muted" style="margin:0">Se guarda: fuerza máxima, fuerza relativa, torque (si hay d), RFD 0–100 y 0–200 ms e impulso 0–250 ms del mejor intento, más la variación entre intentos. El PDF queda adjunto a la evaluación.</p>`:""}`}
+async function gfSavePdf(){gfCollect();const G=S.gf;const mass=num(G.mass),d=num(G.d);const rows=[],gf={},files=[];
+  for(const x of G.pdfs){const b=x.best;if(!b)continue;const t=T[x.tid]||T[G.tid];const tid=T[x.tid]?x.tid:G.tid;const n=x.att.filter(a=>a.inc).length;
+    const note=`G-Force · mejor de ${n} intento${n===1?"":"s"}${x.cv!=null?` · CV ${gfN(x.cv,1)}%`:""}`;
+    const R=(metric,v,unit,dd)=>{if(v==null||!isFinite(v))return;rows.push({tid,test:t.n,metric,side:x.side,value:String(Math.round(v*10**dd)/10**dd),unit,src:"G-Force",note})};
+    R("Fuerza",b.fmax,"N",1);R("Fuerza relativa",mass?b.fmax/mass:b.rel,"N/kg",2);if(d){R("Torque",b.fmax*d,"N·m",1);if(mass)R("Torque relativo",b.fmax*d/mass,"N·m/kg",2)}
+    R("RFD 0–100 ms",b.w&&b.w[100],"N/s",0);R("RFD 0–200 ms",b.w&&b.w[200],"N/s",0);R("Impulso 0–250 ms",b.imp250,"N·s",2);
+    const o=gf[tid]||(gf[tid]={src:"pdf",ang:G.ang||"",d:G.d||"",pos:x.meta.pos||"",onset:x.meta.onset||"",filtro:x.meta.filtro||"",att:{}});
+    o.att[x.side||"B"]=x.att.map(a=>({n:a.n,f:a.fmax,r100:a.w?a.w[100]:null,r200:a.w?a.w[200]:null,i:a.imp250,best:a===b,inc:a.inc,dup:a.dup}));
+    if(assets&&x.file){try{const up=await assets.upload(x.file);files.push({name:x.file.name,asset:up.id,url:up.url})}catch(e){files.push({name:x.file.name})}}else files.push({name:x.name})}
+  if(!rows.length){setMsg("Sube un informe con al menos un intento marcado.",true);return}
+  const tid0=Object.keys(gf)[0];const t=T[tid0];const ex=G.eid?S.evals.find(x=>x.id===G.eid):S.evals.find(x=>x.pid===G.pid&&x.date===G.date);
+  const pos=G.pdfs[0].meta.pos;const setupTxt=`G-Force · ${t.n}${G.ang?` a ${G.ang}°`:""}${d?` · d = ${String(G.d).replace(".",",")} m`:""}${pos?` · ${pos}`:""}`;
+  const old=ex&&ex.ctx&&ex.ctx.setup?ex.ctx.setup:"";const setup=old?(old.includes(setupTxt)?old:old+" · "+setupTxt):setupTxt;
+  const doc={created:Date.now(),ctx:{setup},date:ex?ex.date:G.date,files,folder:"",mass:G.mass||"",pid:G.pid,report:null,rows,tipo:"",gf};
+  const id=ex?ex.id:uidgen();S.busy="gf";render();
+  try{await put("e",id,ex?mergeEvalDoc(ex,doc):doc);S.gf=null;S.busy=null;S.pid=doc.pid;S.eid=id;S.toast=`Resultados G-Force de ${t.n} guardados.`;render();window.scrollTo(0,0)}
+  catch(err){S.busy=null;render();setMsg(errText(err),true)}}
+
 function render(){
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.v===S.view)));
   document.getElementById("banner").innerHTML=(S.warn?`<div class="banner">${esc(S.warn)}</div>`:"")+(S.readOnly?`<div class="banner">Estás viendo la plataforma en modo solo lectura: puedes consultar, pero no guardar cambios. Para registrar evaluaciones, pide acceso de colaborador.</div>`:"")+(S.toast?`<div class="banner toast">${esc(S.toast)}</div>`:"");
@@ -1969,11 +2289,12 @@ function render(){
   document.body.classList.toggle("on-dash",S.view==="inicio");
   if(S.aform)h=vAgendaForm();
   else if(S.view==="inicio")h=vDash();
-  else if(S.view==="pacientes"){h=S.imp?vImport():S.form?vEvalForm():S.pform?vPatientForm():S.eid?vEval():S.pid?vPatient():vPatients()}
+  else if(S.view==="pacientes"){h=S.gf?vGForce():S.imp?vImport():S.form?vEvalForm():S.pform?vPatientForm():S.eid?vEval():S.pid?vPatient():vPatients()}
   else if(S.view==="carpetas")h=S.bedit?vBatEdit():S.test?vTest():S.folder?vFolder():vFolders();
   else if(S.view==="agenda")h=vAgenda();
   else h=S.test?vTest():vCatalog();
   app.innerHTML=h;
+  gfAfterRender();
 }
 /* Al desplegar algo, mover la pantalla hasta lo que se abrió */
 function smartScroll(el,force){if(!el)return;const r=el.getBoundingClientRect();const top=90,vh=window.innerHeight;
@@ -2065,6 +2386,7 @@ function vPatient(){
 
    <div class="pacts" id="pdrop">
      <button class="pact primary" data-act="newE" style="grid-column:1/-1"><span class="ic">+</span><span><strong>Nueva evaluación</strong></span></button>
+     <button class="pact" data-act="gfOpen" style="grid-column:1/-1"><span class="ic">⇪</span><span><strong>Subir informe G-Force</strong> <span class="small muted">· fuerza isométrica y RFD</span></span></button>
    </div>
 
    ${ev.length?`<div class="evosec" id="evosec" style="scroll-margin-top:84px"><div class="row" style="gap:10px"><h2>Evolución por test</h2>${infoBtn("evo","Cómo leer la tabla")}</div>${vEvolution(p,ev)}</div>`:""}
@@ -2237,10 +2559,11 @@ function vEval(){
    <div><div class="eyebrow">Evaluación</div><h1>${esc(pName(p))}</h1>${pSub(p)?`<div class="pcode">${esc(pSub(p))}</div>`:""}<div class="renrow"><span class="evname">${esc(evalName(e))}</span></div><div class="muted" style="font-weight:600">${fdate(e.date)}${zoneOf(e)?" · "+esc(zoneName(zoneOf(e))):""}${e.tipo?" · "+esc(tipoName(e.tipo)):""}</div><div class="muted">${esc(f?bFull(f):"Selección libre")}${mm!=null&&mm>=0?` · ${fmt(mm,1)} meses desde lesión o cirugía`:""}${prev?` · comparada con ${fdate(prev.date)}`:" · primera evaluación"}</div>${byName(e)?`<div class="byline">Registrada por <b>${esc(byName(e))}</b></div>`:""}</div>
    <div class="card"><div class="kv">${kv("Tipo",tipoName(e.tipo))}${kv("Masa",e.mass?e.mass+" kg":"–")}${kv("Dolor basal",c.pain?c.pain+"/10":"–")}${kv("Sueño",c.sleep||"–")}${kv("Carga 48 h",c.load||"–")}</div>
    ${c.setup?`<p class="small" style="margin-top:10px"><span class="eyebrow">Montaje</span><br>${esc(c.setup)}</p>`:""}
-   ${(e.files||[]).length?`<p class="small" style="margin-top:10px"><span class="eyebrow">Archivos de My Jump Lab</span><br>${e.files.map(x=>x.url?`<a class="link" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)).join(" · ")}</p>`:""}</div>
+   ${(e.files||[]).length?`<p class="small" style="margin-top:10px"><span class="eyebrow">Archivos adjuntos</span><br>${e.files.map(x=>x.url?`<a class="link" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)).join(" · ")}</p>`:""}</div>
    <div class="tablewrap"><table class="rtab"><thead><tr><th>Prueba</th><th>Resultado</th>${hasPrev?"<th>Anterior</th><th>Cambio</th>":""}${hasLsi?"<th>Simetría</th>":""}</tr></thead><tbody>${rows||`<tr><td colspan="${ncol}" class="muted">Sin resultados registrados.</td></tr>`}</tbody></table></div>${hasPrev?`<p class="small muted" style="margin:0">“Anterior” es la última vez que se midió ese mismo test.</p>`:""}
    ${f&&missing.length?`<div class="row" style="gap:8px"><span class="small muted">Faltan ${missing.length} test${missing.length===1?"":"s"} de la batería ${esc(bFull(f))}</span>${infoBtn("miss","Ver tests que faltan")}</div>${S.info.miss?`<div data-rv="miss" class="note warn">${missing.map(t=>esc(T[t].n)).join(", ")}.</div>`:""}`:""}
-   <div class="row"><button class="btn sm" data-act="editE">Editar resultados</button><button class="btn sm danger" data-act="askDelE">Borrar evaluación</button></div>${conf}
+   ${vGfEval(e)}
+   <div class="row"><button class="btn sm" data-act="editE">Editar resultados</button><button class="btn sm" data-act="gfOpenE">⇪ Agregar informe G-Force</button><button class="btn sm danger" data-act="askDelE">Borrar evaluación</button></div>${conf}
 
    <div class="card stack rep">
      <div class="row between"><div><div class="eyebrow">Informe personalizado</div><h2>Para entregar al paciente</h2></div>
@@ -2775,6 +3098,16 @@ app.addEventListener("change",e=>{
   const id=e.target.id;
   if(id==="tImg"&&e.target.files.length){const f=e.target.files[0];e.target.value="";setTestImg(f);return}
   if(id==="mjlCsv"&&e.target.files.length){const f=e.target.files[0];e.target.value="";startMjlImport(f);return}
+  if(S.gf){const G=S.gf,el=e.target;
+    if((id==="gfFileD"||id==="gfFileI")&&el.files.length){const f=el.files[0];el.value="";gfCollect();f.text().then(t=>gfLoad(id.slice(-1),t,f.name));return}
+    if(id==="gfPdf"&&el.files.length){const fl=[...el.files];el.value="";gfCollect();gfAddPdfs(fl);return}
+    if(el.classList.contains("gfSel")){gfCollect();const sd=G.sides[el.dataset.sd];const k=el.dataset.k;sd[k]=k==="pol"?el.value:+el.value;sd.man={};gfRun();render();return}
+    if(el.classList.contains("gfInc")){gfCollect();const sd=G.sides[G.cur];sd.inc[+el.dataset.j]=el.checked;gfRun();render();return}
+    if(el.classList.contains("gfPInc")){gfCollect();const x=G.pdfs.find(q=>q.id===el.dataset.id);if(x){const a=x.att.find(q=>q.n===+el.dataset.n);if(a)a.inc=el.checked;gfPdfBest(x)}render();return}
+    if(el.classList.contains("gfPSide")){gfCollect();const x=G.pdfs.find(q=>q.id===el.dataset.id);if(x)x.side=el.value;render();return}
+    if(el.classList.contains("gfCfg")){gfCollect();const k=el.dataset.k;let v=el.value;if(k==="net")v=v==="1";else if(k!=="on"&&k!=="best")v=num(v)??GF_DEF[k];if(k==="on")gfCfg.val=v==="sd"?3:v==="abs"?10:2.5;gfCfg[k]=v;gfSaveCfg();G.adv=true;Object.values(G.sides).forEach(sd=>sd.man={});gfRun();render();return}
+    if(id==="gf-tid"){gfCollect();G.tid=el.value;gfPrefill();G.pdfs.forEach(x=>{if(x.unknownTest)x.tid=el.value});render();return}
+    if(id==="gf-mass"||id==="gf-d"||id==="gf-date"||id==="gf-ang"){gfCollect();render();return}}
   if(e.target.classList.contains("impSel")&&S.imp){const P=S.imp.people[+e.target.dataset.i];P.target=e.target.value;P.sessions.forEach(s=>s.dupTouched=false);refreshImpDup();render();return}
   if(e.target.classList.contains("impChk")&&S.imp){const s=S.imp.people[+e.target.dataset.i].sessions[+e.target.dataset.j];s.on=e.target.checked;s.dupTouched=true;render();return}
   if(id==="be-grp-sel"){const w=document.getElementById("be-grp-wrap");const o=e.target.value==="__otro";S.bgrpOther=o;if(w){w.hidden=!o;if(o)document.getElementById("be-grp-new")?.focus()}return}
@@ -2799,12 +3132,19 @@ app.addEventListener("input",e=>{
   if(e.target.dataset.card!=null&&S.form){const i=+e.target.dataset.card;const x=S.form.cards[i];if(!x)return;x.v.D=document.getElementById(`c-${i}-D`).value.trim();x.v.I=document.getElementById(`c-${i}-I`).value.trim();
     const p=S.patients.find(z=>z.id===S.form.pid)||{};const l=cardLsi(x,p.aff);const sp=document.getElementById("lsi-"+i);if(sp)sp.innerHTML=l!=null?lsiPill(l)+(p.aff?` <span class="muted small">afectado ${p.aff}</span>`:""):'<span class="muted small">El LSI aparece al completar ambos lados</span>';return}
   if(e.target.id==="catq"){S.q=e.target.value;const pos=e.target.selectionStart;render();const el=document.getElementById("catq");el.focus();el.setSelectionRange(pos,pos)}});
+app.addEventListener("dragover",e=>{const g=S.gf&&e.target.closest(".gfdrop,#gfpdrop");if(g){e.preventDefault();g.classList.add("over");return}});
+app.addEventListener("dragleave",e=>{const g=e.target.closest(".gfdrop,#gfpdrop");if(g)g.classList.remove("over")});
+app.addEventListener("drop",e=>{const g=S.gf&&e.target.closest(".gfdrop,#gfpdrop");if(!g)return;e.preventDefault();e.stopImmediatePropagation();g.classList.remove("over");const fl=[...e.dataTransfer.files];if(!fl.length)return;gfCollect();
+  if(g.id==="gfpdrop"){gfAddPdfs(fl.filter(f=>/pdf$/i.test(f.name)||f.type==="application/pdf"));return}
+  const sd=g.dataset.sd,f=fl[0];if(/pdf$/i.test(f.name)){S.gf.mode="pdf";gfAddPdfs([f]);return}f.text().then(t=>gfLoad(sd,t,f.name))});
 app.addEventListener("dragover",e=>{const d=e.target.closest("#drop,#pdrop");if(d){e.preventDefault();d.classList.add("over")}});
 app.addEventListener("dragleave",e=>{const d=e.target.closest("#drop,#pdrop");if(d)d.classList.remove("over")});
 app.addEventListener("drop",e=>{const d=e.target.closest("#drop,#pdrop");if(d){e.preventDefault();d.classList.remove("over");if(!e.dataTransfer.files.length)return;if(d.id==="pdrop")uploadToNew([...e.dataTransfer.files]);else addFiles(e.dataTransfer.files)}});
 
 document.addEventListener("click",async e=>{
   if(S.view==="inicio"&&S.dash.fab&&!e.target.closest(".fabwrap")){S.dash.fab=false;render();return}
+  if(S.gf&&e.target.closest("#gfZ")){const G=S.gf,sd=G.sides[G.cur],at=sd.att[sd.sel],z=document.getElementById("gfZ"),mp=z&&z._m;if(at&&mp){const r=z.getBoundingClientRect();const ms=mp.x0+(e.clientX-r.left-mp.m.l)/(mp.W-mp.m.l-mp.m.r)*(mp.x1-mp.x0);const tq=at.t0+ms/1000,t=sd.sig.t;let i=at.lim;while(i<at.ip&&t[i]<tq)i++;sd.man[at.j]=Math.min(i,at.ip-1);gfCollect();gfRun();render()}return}
+  if(S.gf&&e.target.closest("#gfO")){const G=S.gf,sd=G.sides[G.cur];if(sd.sig){const o=document.getElementById("gfO"),r=o.getBoundingClientRect(),t=sd.sig.t,tq=(e.clientX-r.left-4)/(r.width-8)*t[t.length-1];let bj=0,bd=Infinity;sd.att.forEach((x,j)=>{const c=(t[x.i0]+t[x.en])/2,dd=Math.abs(c-tq);if(dd<bd){bd=dd;bj=j}});sd.sel=bj;gfCollect();render()}return}
   const b=e.target.closest("[data-act]");if(!b||b.tagName==="SELECT")return;const a=b.dataset.act,id=b.dataset.id;if(S.toast&&a!=="tab"){S.toast="";S.leaveArm=null}
   const go=()=>{S.msg="";S.msgErr=false;render();window.scrollTo(0,0)};
   if(a==="renStart"){S.ren=S.eid;render();const el=document.getElementById("ren-in");el.focus();el.select();return}
@@ -2830,6 +3170,15 @@ document.addEventListener("click",async e=>{
   if(a==="impDel"&&S.imp){S.imp.people.splice(+id,1);render();return}
   if(a==="impCancel"){S.imp=null;go();return}
   if(a==="impGo"){await runMjlImport();return}
+  if(a==="gfOpen"){gfOpen(S.pid,null);go();return}
+  if(a==="gfOpenE"){const ev=S.evals.find(x=>x.id===S.eid);if(ev){gfOpen(ev.pid,ev.id);go()}return}
+  if(a==="gfCancel"){S.gf=null;go();return}
+  if(a==="gfMode"&&S.gf){gfCollect();S.gf.mode=id;render();return}
+  if(a==="gfSide"&&S.gf){gfCollect();S.gf.cur=id;render();return}
+  if(a==="gfAtt"&&S.gf){if(e.target.closest("input"))return;gfCollect();S.gf.sides[S.gf.cur].sel=+id;render();return}
+  if(a==="gfAuto"&&S.gf){const s=S.gf.sides[S.gf.cur];const at=s.att[s.sel];if(at){delete s.man[at.j];gfRun();render()}return}
+  if(a==="gfPDel"&&S.gf){gfCollect();S.gf.pdfs=S.gf.pdfs.filter(x=>x.id!==id);render();return}
+  if(a==="gfSave"&&S.gf){if(S.gf.mode==="pdf")await gfSavePdf();else await gfSave();return}
   if(a==="fDel"){const p=S.patients.find(x=>x.id===S.pid);if(!p)return;const files=(p.files||[]).filter((_,i)=>i!==+id);const rec={...p,files};delete rec.id;try{await put("p",p.id,rec);p.files=files;render()}catch(err){alertMsg(err)}return}
   if(a==="agNew"){const isP=S.view==="pacientes"&&S.pid&&id===S.pid;S.aform={pid:isP?S.pid:"",fixedP:isP,back:isP?"p":"a",date:(!isP&&id)?id:"",time:"",nombre:"",folder:"",tests:[],notes:""};S.tpick=null;S.confirm=null;render();window.scrollTo(0,0);return}
   if(a==="agEdit"){const x=S.agenda.find(y=>y.id===id);if(!x)return;S.aform={...JSON.parse(JSON.stringify(x)),tests:(x.tests||[]).slice(),fixedP:S.view==="pacientes",back:S.view==="pacientes"?"p":"a"};S.tpick=null;S.confirm=null;render();window.scrollTo(0,0);return}
@@ -2982,7 +3331,7 @@ async function saveEval(btn){
     else F.files.forEach(x=>x.file&&files.push({name:x.file.name}));
     const byDate={};rows.forEach(r=>{const d=F.id?F.date:(r.date||F.date||today());(byDate[d]=byDate[d]||[]).push(r)});
     const ds=Object.keys(byDate).sort();let lastId=null;
-    for(const d of ds){const doc={pid:F.pid,date:d,zona:F.zona||"",tipo:F.tipo||"",folder:F.folder,mass:F.mass,ctx:F.ctx,rows:byDate[d],files,report:F.id?F.report:null,created:F.created||Date.now()};
+    for(const d of ds){const doc={pid:F.pid,date:d,zona:F.zona||"",tipo:F.tipo||"",folder:F.folder,mass:F.mass,ctx:F.ctx,rows:byDate[d],files,report:F.id?F.report:null,created:F.created||Date.now(),...(F.id&&(S.evals.find(x=>x.id===F.id)||{}).gf&&d===(S.evals.find(x=>x.id===F.id)||{}).date?{gf:S.evals.find(x=>x.id===F.id).gf}:{})};
       const same=S.evals.find(x=>x.pid===F.pid&&x.date===d&&x.id!==F.id);
       if(same){const own=F.id?S.evals.find(x=>x.id===F.id):null;
         await put("e",same.id,mergeEvalDoc(same,own?{...doc,report:null}:doc));if(F.id&&ds.length===1)await del("e",F.id);lastId=same.id}
