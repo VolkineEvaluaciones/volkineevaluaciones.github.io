@@ -884,6 +884,28 @@ body.on-dash .wrap,body.on-dash .masthead .in{max-width:1180px}
 .gfecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .gfpc{border-left:4px solid var(--accent)}
 .card p.small{overflow-wrap:anywhere}
+.gfcard{gap:14px}
+.gfc-t{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.gfc-t h3{margin:0 6px 0 0;font:700 20px var(--f-display);color:var(--head)}
+.gfchip{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.gfsides{display:grid;gap:14px}.gfsides.two{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.gfside{border-radius:14px;padding:16px;background:color-mix(in srgb,var(--sc) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--sc) 30%,var(--line));display:grid;gap:14px}
+.gfside-t{font:700 14px var(--f-display);color:var(--head)}
+.gfhero{display:grid;gap:2px}.gfhero-l{font-size:13px;font-weight:600;color:var(--muted)}
+.gfhero b{font:800 clamp(40px,6vw,56px)/1 var(--f-display);color:var(--sc);letter-spacing:-.02em}.gfhero b small{font-size:.38em;font-weight:700;color:var(--muted)}
+.gfhero-s{font-size:14.5px;font-weight:600;color:var(--fg)}
+.gftiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gft{background:var(--surface);border-radius:12px;padding:10px 12px;border-top:4px solid var(--tc);display:grid;gap:1px}
+.gft-l{font-size:12px;font-weight:700;color:var(--tc)}.gft b{font:800 22px/1.15 var(--f-display);color:var(--head)}.gft b small{font-size:12px;font-weight:600;color:var(--muted)}.gft-h{font-size:12px;color:var(--muted)}
+@media(max-width:520px){.gftiles{grid-template-columns:1fr}.gft{grid-template-columns:1fr auto;align-items:baseline}.gft-h{grid-column:1/-1}}
+.gfatt{display:grid;gap:6px}.gfatt-h{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--muted)}
+.gfcv{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}.gfcv.ok,.gflsi.ok{background:var(--ok-bg);color:var(--ok)}.gfcv.warn,.gflsi.warn{background:var(--warn-bg);color:var(--warn)}.gfcv.bad,.gflsi.bad{background:var(--bad-bg);color:var(--bad)}
+.gfar{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}.gfar .n{color:var(--muted);font-weight:700}
+.gfar .tr{height:12px;border-radius:99px;background:var(--sunk);overflow:hidden}.gfar .br{display:block;height:100%;border-radius:99px;background:color-mix(in srgb,var(--sc) 35%,var(--sunk))}
+.gfar.best .br{background:var(--sc)}.gfar .v{font-weight:600;min-width:84px;text-align:right}.gfar.best .v{font-weight:800;color:var(--head)}
+.gflsis{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.gflsi{font-size:13px;padding:4px 12px;border-radius:999px}
+.gfhr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.gfgloss summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--accent);list-style:none}.gfgloss summary::before{content:"ⓘ ";}
+
 .gfgl{display:grid;grid-template-columns:minmax(140px,auto) 1fr;gap:6px 14px;margin:8px 0 0}.gfgl dt{font-weight:700;color:var(--fg)}.gfgl dd{margin:0;color:var(--muted)}
 @media(max-width:600px){.gfgl{grid-template-columns:1fr}.gfgl dd{margin-bottom:6px}}
 </style>
@@ -2179,19 +2201,37 @@ function gfDraw(){const G=S.gf;if(!G)return;const s=G.sides[G.cur],a=s.att[s.sel
     gfLines(v,ser,-100,1000,{marks:[0,200,400,600,800],pre:(X,Y,m,W,H)=>`<rect x="${X(0)}" y="${m.t}" width="${X(200)-X(0)}" height="${H-m.b-m.t}" fill="${gfCss("--muted")}" opacity=".08"/>`})}}
 /* Curvas guardadas en la evaluación */
 function vGfEval(e){if(!e.gf||!Object.keys(e.gf).length)return"";
-  return`<div class="card stack"><div class="row between"><div><div class="eyebrow">Célula de carga G-Force</div><h2 style="margin:0">${Object.values(e.gf).some(o=>o.curves)?"Curvas fuerza-tiempo":"Intentos de fuerza isométrica"}</h2></div>${Object.values(e.gf).some(o=>o.curves)?`<span class="small muted"><span class="gfdot" style="--sc:${GF_SIDES.D[1]}"></span>Derecho <span class="gfdot" style="--sc:${GF_SIDES.I[1]};margin-left:8px"></span>Izquierdo</span>`:""}</div>
-    <div class="gfecards">${Object.entries(e.gf).map(([tid,o])=>`<div><strong class="small">${esc((T[tid]||{}).n||tid)}</strong><div class="small muted">${[o.ang?o.ang+"°":"",o.d?"d = "+String(o.d).replace(".",",")+" m":"",o.fs?"~"+gfN(o.fs)+" Hz":""].filter(Boolean).join(" · ")}</div>${o.curves?`<svg class="gfv" data-gfe="${esc(e.id)}" data-tid="${esc(tid)}" role="img" aria-label="Curvas de ${esc((T[tid]||{}).n||tid)}"></svg>`:""}${o.att?gfAttTable(o.att):""}</div>`).join("")}</div></div>`}
-function gfAttTable(att){const lab={D:"Der.",I:"Izq.",B:"Bilat."};const multi=Object.keys(att).length>1||!att.B;
-  return`<div class="tablewrap" style="margin-top:6px"><table class="rtab gftab"><thead><tr><th>Intento</th><th>Fuerza máx.</th><th>RFD 0–100</th><th>RFD 0–200</th><th>Imp. 0–250</th></tr></thead><tbody>${Object.entries(att).map(([sd,l])=>l.filter(a=>a.inc!==false&&!a.dup).map((a,i)=>`<tr class="${a.best?"on":""}"><td>${multi?lab[sd]+" ":""}${i+1}${a.best?" ★":""}</td><td><b>${gfN(a.f,1)} N</b> <span class="small muted">≈ ${gfN(a.f/9.81,1)} kg</span></td><td>${gfN(a.r100)} N/s</td><td>${gfN(a.r200)} N/s</td><td>${gfN(a.i,2)} N·s</td></tr>`).join("")).join("")}</tbody></table></div>
-  <p class="small muted" style="margin:6px 0 0">★ mejor intento (el que queda en los resultados).</p>
-  <details class="small" style="margin-top:6px"><summary style="cursor:pointer;font-weight:600">¿Qué significa cada valor?</summary><dl class="gfgl">
-   <dt>Fuerza máxima (N)</dt><dd>La mayor fuerza que logró producir. Es el valor más estable y el principal para comparar evaluaciones y lados. 9,81 N ≈ 1 kg.</dd>
-   <dt>Fuerza relativa (N/kg)</dt><dd>Fuerza máxima dividida por el peso corporal. Permite comparar personas de distinto peso y seguir a alguien que sube o baja de peso.</dd>
-   <dt>RFD 0–100 ms (N/s)</dt><dd>Qué tan rápido sube la fuerza en la primera décima de segundo. Refleja la activación neural rápida; es lo primero que se pierde tras lesión o cirugía y lo que más se relaciona con acciones explosivas.</dd>
-   <dt>RFD 0–200 ms (N/s)</dt><dd>Rapidez para producir fuerza en los primeros 0,2 s, cuando ya influye más la fuerza máxima del músculo. Más estable que la de 0–100 ms.</dd>
-   <dt>Impulso 0–250 ms (N·s)</dt><dd>Cuánta fuerza acumula en el primer cuarto de segundo (área bajo la curva). Resume la explosividad en el tiempo que dura un apoyo de carrera o un salto.</dd>
-   <dt>Variación entre intentos (CV)</dt><dd>Qué tan parecidos fueron los intentos. Bajo 5–10 % en fuerza máxima indica un registro consistente; si es mayor, revisar técnica, montaje o fatiga.</dd>
-  </dl><p class="muted" style="margin:4px 0 0">Los valores de RFD e impulso varían más entre intentos y dependen de la frecuencia de muestreo del equipo: úsalos para seguir a la misma persona con el mismo montaje, no para compararla con valores publicados.</p></details>`}
+  const mass=num(e.mass);const G=(e.rows||[]).filter(r=>r.src==="G-Force");
+  const cards=Object.entries(e.gf).map(([tid,o])=>{const name=(T[tid]||{}).n||tid;
+    const sides=[...new Set(G.filter(r=>r.tid===tid).map(r=>r.side||""))].sort((a,b)=>({D:0,I:1,"":2}[a]-{D:0,I:1,"":2}[b]));
+    const val=(sd,re)=>{const r=G.find(x=>x.tid===tid&&(x.side||"")===sd&&re.test(normKey(x.metric)));return r?num(r.value):null};
+    const V=sd=>({f:val(sd,/^fuerza$/),rel:val(sd,/^fuerza relativa/),tq:val(sd,/^torque$/),r100:val(sd,/^rfd 0 100/),r200:val(sd,/^rfd 0 200/),imp:val(sd,/^impulso/),impL:(G.find(x=>x.tid===tid&&(x.side||"")===sd&&/^impulso/.test(normKey(x.metric)))||{}).metric||"Impulso"});
+    const col=sd=>sd==="D"?GF_SIDES.D[1]:sd==="I"?GF_SIDES.I[1]:"var(--accent)";
+    const lab=sd=>sd==="D"?"Derecho":sd==="I"?"Izquierdo":"Bilateral";
+    const side=sd=>{const v=V(sd);const at=(o.att&&o.att[sd||"B"]||[]).filter(a=>a.inc!==false&&!a.dup);const mx=Math.max(...at.map(a=>a.f||0),1);
+      let cv=null;if(at.length>1){const f=at.map(a=>a.f),m=f.reduce((a,b)=>a+b,0)/f.length;cv=100*Math.sqrt(f.reduce((a,b)=>a+(b-m)**2,0)/(f.length-1))/m}
+      const cvc=cv==null?"":cv<5?"ok":cv<10?"warn":"bad";const rel=v.rel??(mass&&v.f?v.f/mass:null);
+      const tile=(c,lb,x,u,hint)=>`<div class="gft" style="--tc:${c}"><span class="gft-l">${lb}</span><b>${gfN(x,x!=null&&Math.abs(x)<10?2:x!=null&&Math.abs(x)<100?1:0)}<small> ${u}</small></b><span class="gft-h">${hint}</span></div>`;
+      return`<div class="gfside" style="--sc:${col(sd)}">
+        ${sides.length>1||sd?`<div class="gfside-t"><span class="gfdot"></span>${lab(sd)}</div>`:""}
+        <div class="gfhero"><span class="gfhero-l">Fuerza máxima</span><b>${gfN(v.f,v.f!=null&&v.f<100?1:0)}<small> N</small></b><span class="gfhero-s">≈ ${gfN(v.f!=null?v.f/9.81:null,1)} kg${rel!=null?` · ${gfN(rel,2)} N/kg`:""}${v.tq!=null?` · ${gfN(v.tq,1)} N·m`:""}</span></div>
+        <div class="gftiles">${tile("#e07b3c","RFD 0–100",v.r100,"N/s","rapidez inicial")}${tile("#8a6fd1","RFD 0–200",v.r200,"N/s","rapidez a 0,2 s")}${tile("#3d8fd6",v.impL.replace(/ ms$/,""),v.imp,"N·s","explosividad")}</div>
+        ${at.length?`<div class="gfatt"><div class="gfatt-h"><span>Intentos</span>${cv!=null?`<span class="gfcv ${cvc}">${gfN(cv,1)}% variación</span>`:""}</div>${at.map((a,k)=>`<div class="gfar${a.best?" best":""}"><span class="n">${k+1}</span><span class="tr"><span class="br" style="width:${Math.max(6,100*(a.f||0)/mx)}%"></span></span><span class="v">${gfN(a.f,1)} N${a.best?" ★":""}</span></div>`).join("")}</div>`:""}
+      </div>`};
+    const lsi=(()=>{if(!(sides.includes("D")&&sides.includes("I")))return"";const D=V("D"),I=V("I");const pill=(l,a,b)=>{if(a==null||!b)return"";const x=100*Math.min(a,b)/Math.max(a,b);return`<span class="gflsi ${x>=90?"ok":x>=80?"warn":"bad"}">${l} <b>${gfN(x)}%</b></span>`};
+      return`<div class="gflsis"><span class="small muted">Simetría (lado débil / fuerte)</span>${pill("Fuerza",D.f,I.f)}${pill("RFD 0–200",D.r200,I.r200)}</div>`})();
+    const chips=[o.ang?o.ang+"°":"",o.d?"d "+String(o.d).replace(".",",")+" m":"",o.fs?"~"+gfN(o.fs)+" Hz":""].filter(Boolean);
+    return`<div class="gfc-t"><h3>${esc(name)}</h3>${chips.map(c=>`<span class="gfchip">${esc(c)}</span>`).join("")}</div>
+      <div class="gfsides${sides.length>1?" two":""}">${sides.map(side).join("")}</div>${lsi}
+      ${o.curves?`<svg class="gfv" data-gfe="${esc(e.id)}" data-tid="${esc(tid)}" role="img" aria-label="Curvas de ${esc(name)}"></svg>`:""}`}).join('<hr class="gfhr">');
+  return`<div class="card stack gfcard"><div class="eyebrow">Célula de carga G-Force · fuerza isométrica</div>${cards}
+    <details class="gfgloss"><summary>Cómo leer estos valores</summary><dl class="gfgl">
+     <dt>Fuerza máxima</dt><dd>Cuánta fuerza puede producir. El valor principal para comparar evaluaciones y lados.</dd>
+     <dt>RFD 0–100 ms</dt><dd>Qué tan rápido sube la fuerza al inicio. Lo primero que se pierde tras una lesión.</dd>
+     <dt>RFD 0–200 ms</dt><dd>Rapidez en los primeros 0,2 s; más estable que la de 0–100 ms.</dd>
+     <dt>Impulso</dt><dd>Fuerza acumulada en el primer cuarto de segundo: explosividad.</dd>
+     <dt>Variación</dt><dd>Diferencia entre intentos. Verde bajo 5 %, amarillo hasta 10 %, rojo sobre 10 %: revisar técnica o montaje.</dd>
+    </dl></details></div>`}
 function gfDrawEval(){document.querySelectorAll("svg[data-gfe]").forEach(svg=>{const e=S.evals.find(x=>x.id===svg.dataset.gfe);const o=e&&e.gf&&e.gf[svg.dataset.tid];if(!o||!o.curves)return;
   const ser=["D","I"].filter(k=>o.curves[k]&&o.curves[k].length).map(k=>({col:GF_SIDES[k][1],p:o.curves[k].filter(q=>q[0]<=1000)}));
   gfLines(svg,ser,-100,1000,{marks:[0,200,400,600,800],pre:(X,Y,m,W,H)=>`<rect x="${X(0)}" y="${m.t}" width="${X(200)-X(0)}" height="${H-m.b-m.t}" fill="${gfCss("--muted")}" opacity=".08"/>`})})}
