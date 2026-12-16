@@ -880,7 +880,7 @@ body.on-dash .wrap,body.on-dash .masthead .in{max-width:1180px}
 .gfcr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1.6fr) 58px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .gfcr .lb{font-size:13px;font-weight:600}.gfcr .lb small{display:block;font-weight:400;color:var(--muted)}
 .gfbar{display:flex;justify-content:flex-end;align-items:center;height:22px;border-radius:4px;padding:0 6px;color:#fff;font-size:12.5px;font-weight:700;white-space:nowrap;min-width:fit-content}
-.gfcr .ls{text-align:right;font:700 17px var(--f-display);color:var(--head)}.gfcr .ls.lo{color:var(--bad)}
+.gfcr .ls{text-align:right;font:700 17px var(--f-display);color:var(--head)}.gfcr .ls.ok{color:var(--ok)}.gfcr .ls.warn{color:var(--warn)}.gfcr .ls.bad{color:var(--bad)}
 .gfecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .gfpc{border-left:4px solid var(--accent)}
 .card p.small{overflow-wrap:anywhere}
@@ -902,7 +902,7 @@ body.on-dash .wrap,body.on-dash .masthead .in{max-width:1180px}
 .gfar{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}.gfar .n{color:var(--muted);font-weight:700}
 .gfar .tr{height:12px;border-radius:99px;background:var(--sunk);overflow:hidden}.gfar .br{display:block;height:100%;border-radius:99px;background:color-mix(in srgb,var(--sc) 35%,var(--sunk))}
 .gfar.best .br{background:var(--sc)}.gfar .v{font-weight:600;min-width:84px;text-align:right}.gfar.best .v{font-weight:800;color:var(--head)}
-.gflsis{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.gflsi{font-size:13px;padding:4px 12px;border-radius:999px}
+.gflsis{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.gflsi{font-size:13px;padding:4px 12px;border-radius:999px;display:inline-block}
 .gfhr{border:0;border-top:1px solid var(--line);margin:4px 0}
 .gfgloss summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--accent);list-style:none}.gfgloss summary::before{content:"ⓘ ";}
 
@@ -2123,7 +2123,7 @@ function vGForce(){const G=S.gf;const p=S.patients.find(x=>x.id===G.pid)||{};con
   const MET=[["Fuerza pico","N",x=>x.pk,0],...(mass?[["Fuerza relativa","N/kg",x=>x.pk/mass,2]]:[]),...(d?[["Torque","N·m",x=>x.pk*d,1]]:[]),["RFD 0–100 ms","N/s",x=>x.R[100],0],["RFD 0–200 ms","N/s",x=>x.R[200],0],["RFD pico","N/s",x=>x.pr,0],["Impulso 0–200 ms","N·s",x=>x.i200,1]];
   const cmp=(A||B)?MET.map(([l,u,fn,dd])=>{const vi=A?fn(A):null,vd=B?fn(B):null,mx=Math.max(vi||0,vd||0)||1;const by={I:vi,D:vd};const lsi=by[intS]!=null&&by[ref]?100*by[intS]/by[ref]:null;
     const bar=(v,c)=>v==null?'<span class="muted small">–</span>':`<span class="gfbar" style="width:${Math.max(14,100*v/mx)}%;background:${c}">${gfN(v,dd)}</span>`;
-    return`<div class="gfcr"><div class="lb">${l}<small>${u}</small></div><div>${bar(vd,GF_SIDES.D[1])}</div><div>${bar(vi,GF_SIDES.I[1])}</div><div class="ls${lsi!=null&&lsi<90?" lo":""}">${lsi==null?"–":gfN(lsi)+"%"}</div></div>`}).join(""):"";
+    return`<div class="gfcr"><div class="lb">${l}<small>${u}</small></div><div>${bar(vd,GF_SIDES.D[1])}</div><div>${bar(vi,GF_SIDES.I[1])}</div><div class="ls ${lsi==null?"":gfLsiCls(Math.min(lsi,10000/lsi))}">${lsi==null?"–":gfN(lsi)+"%"}</div></div>`}).join(""):"";
   const any=G.mode==="pdf"?G.pdfs.some(x=>x.best):(G.sides.D.best||G.sides.I.best);
   const evx=G.eid?S.evals.find(x=>x.id===G.eid):S.evals.find(x=>x.pid===G.pid&&x.date===G.date);
   return`<section class="stack gf">
@@ -2200,6 +2200,11 @@ function gfDraw(){const G=S.gf;if(!G)return;const s=G.sides[G.cur],a=s.att[s.sel
   if(v){const ser=["D","I"].filter(k=>G.sides[k].best).map(k=>({col:GF_SIDES[k][1],p:gfCurve(G.sides[k],G.sides[k].best,-100,1000,5)}));
     gfLines(v,ser,-100,1000,{marks:[0,200,400,600,800],pre:(X,Y,m,W,H)=>`<rect x="${X(0)}" y="${m.t}" width="${X(200)-X(0)}" height="${H-m.b-m.t}" fill="${gfCss("--muted")}" opacity=".08"/>`})}}
 /* Curvas guardadas en la evaluación */
+/* Semáforo: verde bueno, amarillo moderado, rojo malo */
+const gfLsiCls=x=>x>=90?"ok":x>=80?"warn":"bad";
+const gfChgCls=x=>x>=5?"ok":x>-5?"warn":"bad";
+function gfPrevVal(e,tid,sd,re){const ev=S.evals.filter(x=>x.pid===e.pid&&x.id!==e.id&&(x.date||"")<(e.date||"")).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  for(const x of ev){const r=(x.rows||[]).find(r=>r.tid===tid&&(r.side||"")===sd&&re.test(normKey(r.metric)));if(r&&num(r.value)!=null)return{v:num(r.value),date:x.date}}return null}
 function vGfEval(e){if(!e.gf||!Object.keys(e.gf).length)return"";
   const mass=num(e.mass);const G=(e.rows||[]).filter(r=>r.src==="G-Force");
   const cards=Object.entries(e.gf).map(([tid,o])=>{const name=(T[tid]||{}).n||tid;
@@ -2216,6 +2221,9 @@ function vGfEval(e){if(!e.gf||!Object.keys(e.gf).length)return"";
         ${sides.length>1||sd?`<div class="gfside-t"><span class="gfdot"></span>${lab(sd)}</div>`:""}
         <div class="gfhero"><span class="gfhero-l">Fuerza máxima${at.length>1?` · mejor intento (${at.findIndex(a=>a.best)+1} de ${at.length})`:""}</span><b>${gfN(v.f,v.f!=null&&v.f<100?1:0)}<small> N</small></b><span class="gfhero-s">≈ ${gfN(v.f!=null?v.f/9.81:null,1)} kg${rel!=null?` · ${gfN(rel,2)} N/kg`:""}${v.tq!=null?` · ${gfN(v.tq,1)} N·m`:""}</span></div>
         <div class="gftiles">${tile("#e07b3c","RFD 0–100",v.r100,"N/s","rapidez inicial")}${tile("#8a6fd1","RFD 0–200",v.r200,"N/s","rapidez a 0,2 s")}${tile("#3d8fd6",v.impL.replace(/ ms$/,""),v.imp,"N·s","explosividad")}</div>
+        ${(()=>{const ch=[["Fuerza",/^fuerza$/,v.f],["RFD 0–200",/^rfd 0 200/,v.r200]].map(([l,re,cur])=>{const pv=gfPrevVal(e,tid,sd,re);if(!pv||cur==null||!pv.v)return"";const pc=100*(cur-pv.v)/pv.v;return`<span class="gflsi ${gfChgCls(pc)}">${l} <b>${pc>0?"▲ +":pc<0?"▼ −":""}${gfN(Math.abs(pc),1)}%</b></span>`}).filter(Boolean);
+          const pv=gfPrevVal(e,tid,sd,/^fuerza$/);return ch.length?`<div class="gflsis"><span class="small muted">Cambio vs ${fdate(pv?pv.date:"")}</span>${ch.join("")}</div>`:""})()}
+        ${v.f&&(v.r100!=null||v.r200!=null)?`<div class="small muted">Alcanza ${v.r100!=null?`<b style="color:var(--fg)">${gfN(100*v.r100*.1/v.f)}%</b> de su fuerza máxima a los 100 ms`:""}${v.r100!=null&&v.r200!=null?" y ":""}${v.r200!=null?`<b style="color:var(--fg)">${gfN(100*v.r200*.2/v.f)}%</b> a los 200 ms`:""}.</div>`:""}
         ${at.length>1?`<div class="gfatt"><div class="gfatt-h"><span>Otros intentos</span>${cv!=null?`<span class="gfcv ${cvc}">${gfN(cv,1)}% variación</span>`:""}</div><div class="tablewrap"><table class="rtab gftab"><thead><tr><th>Intento</th><th>Fuerza máx.</th><th>RFD 0–100</th><th>RFD 0–200</th><th>Impulso</th></tr></thead><tbody>${at.map((a,k)=>a.best?"":`<tr><td>${k+1}</td><td><b>${gfN(a.f,1)} N</b> <span class="small muted">≈ ${gfN(a.f/9.81,1)} kg</span></td><td>${gfN(a.r100)} N/s</td><td>${gfN(a.r200)} N/s</td><td>${gfN(a.i,2)} N·s</td></tr>`).join("")}</tbody></table></div></div>`:""}
       </div>`};
     const lsi=(()=>{if(!(sides.includes("D")&&sides.includes("I")))return"";const D=V("D"),I=V("I");const pill=(l,a,b)=>{if(a==null||!b)return"";const x=100*Math.min(a,b)/Math.max(a,b);return`<span class="gflsi ${x>=90?"ok":x>=80?"warn":"bad"}">${l} <b>${gfN(x)}%</b></span>`};
@@ -2230,7 +2238,10 @@ function vGfEval(e){if(!e.gf||!Object.keys(e.gf).length)return"";
      <dt>RFD 0–100 ms</dt><dd>Qué tan rápido sube la fuerza al inicio. Lo primero que se pierde tras una lesión.</dd>
      <dt>RFD 0–200 ms</dt><dd>Rapidez en los primeros 0,2 s; más estable que la de 0–100 ms.</dd>
      <dt>Impulso</dt><dd>Fuerza acumulada en el primer cuarto de segundo: explosividad.</dd>
-     <dt>Variación</dt><dd>Diferencia entre intentos. Verde bajo 5 %, amarillo hasta 10 %, rojo sobre 10 %: revisar técnica o montaje.</dd>
+     <dt>Variación</dt><dd>Diferencia entre intentos. <span class="gflsi ok">bajo 5 %</span> <span class="gflsi warn">5–10 %</span> <span class="gflsi bad">sobre 10 %</span> revisar técnica o montaje.</dd>
+     <dt>Simetría</dt><dd>Lado débil / lado fuerte. <span class="gflsi ok">90 % o más</span> <span class="gflsi warn">80–89 %</span> <span class="gflsi bad">bajo 80 %</span></dd>
+     <dt>Cambio</dt><dd>Respecto de la última vez que se midió. <span class="gflsi ok">mejora 5 % o más</span> <span class="gflsi warn">entre −5 y +5 %: sin cambio claro</span> <span class="gflsi bad">baja 5 % o más</span> El 5 % es provisorio hasta que Volkine calcule su propio cambio mínimo real.</dd>
+     <dt>% de la fuerza máxima</dt><dd>Qué parte de su fuerza alcanza a los 100 y 200 ms. Sin color: no hay un valor “bueno” universal (los muy fuertes suelen tener un % menor); sirve para seguir a la misma persona.</dd>
     </dl></details></div>`}
 function gfDrawEval(){document.querySelectorAll("svg[data-gfe]").forEach(svg=>{const e=S.evals.find(x=>x.id===svg.dataset.gfe);const o=e&&e.gf&&e.gf[svg.dataset.tid];if(!o||!o.curves)return;
   const ser=["D","I"].filter(k=>o.curves[k]&&o.curves[k].length).map(k=>({col:GF_SIDES[k][1],p:o.curves[k].filter(q=>q[0]<=1000)}));
@@ -2311,7 +2322,8 @@ function vGfPdf(p){const G=S.gf;const mass=num(G.mass),d=num(G.d);
     </div>`};
   const byS=k=>G.pdfs.find(x=>x.side===k&&x.best);const D=byS("D"),I=byS("I");
   let lsi="";if(D&&I){const ref=p.aff==="D"?I:D,int=ref===D?I:D,lab=int===D?"derecho/izquierdo":"izquierdo/derecho";const L=(f)=>{const a=f(int.best),c=f(ref.best);return a!=null&&c?gfN(100*a/c)+"%":"–"};
-    lsi=`<div class="note">Simetría (${lab}${p.aff?", afectado/sano":""}): fuerza máxima <b>${L(a=>a.fmax)}</b> · RFD 0–200 ms <b>${L(a=>a.w&&a.w[200])}</b></div>`}
+    const P=(l,f)=>{const a=f(int.best),c=f(ref.best);if(a==null||!c)return"";const x=100*a/c;return`<span class="gflsi ${gfLsiCls(Math.min(x,10000/x))}">${l} <b>${gfN(x)}%</b></span>`};
+    lsi=`<div class="gflsis"><span class="small muted">Simetría (${lab}${p.aff?", afectado/sano":""})</span>${P("Fuerza máxima",a=>a.fmax)}${P("RFD 0–200 ms",a=>a.w&&a.w[200])}</div>`}
   return`<div class="drop gfpdrop" id="gfpdrop"><strong>Informe PDF del G-Force</strong><span class="small muted">Uno por prueba. Si mides cada lado por separado, sube los dos.</span><button type="button" class="btn sm primary" data-act="pick" data-id="gfPdf">⇪ Elegir PDF</button><input id="gfPdf" type="file" class="vh" multiple accept=".pdf,application/pdf"></div>
     ${G.pdfs.map(card).join("")}${lsi}
     ${G.pdfs.length?`<p class="small muted" style="margin:0">Se guarda: fuerza máxima, fuerza relativa, torque (si hay d), RFD 0–100 y 0–200 ms e impulso 0–250 ms del mejor intento, más la variación entre intentos. El PDF queda adjunto a la evaluación.</p>`:""}`}
