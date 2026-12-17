@@ -2313,6 +2313,7 @@ function gfDrawModal(){const svg=document.getElementById("gfM");const r=gfModalS
       g+=`<path d="${area}" fill="${x.col}" opacity=".08"/><path d="${d}" fill="none" stroke="${x.col}" stroke-width="10" opacity=".18" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${x.col}" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>`}
     else g+=`<path d="${d}" fill="none" stroke="${x.col}" stroke-width="2.4" stroke-dasharray="7 5" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>`});
   ser.filter(x=>x.best).forEach(x=>{const pk=x.P.reduce((a,b)=>b[1]>a[1]?b:a);const px=X(pk[0]),py=Y(pk[1]);const tx=Math.min(Math.max(px,m.l+50),W-m.r-50);
+    g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${py}" y2="${py}" stroke="${x.col}" stroke-width="1.6" stroke-dasharray="2 3" opacity=".9"/><rect x="2" y="${py-10}" width="${m.l-6}" height="20" rx="4" fill="${bg}"/><text x="${m.l-8}" y="${py+4}" text-anchor="end" font-size="12" font-weight="800" fill="${x.col}">${gfN(pk[1],0)}</text>`;
     g+=`<circle cx="${px}" cy="${py}" r="7" fill="${bg}" stroke="${x.col}" stroke-width="3.5"/><rect x="${tx-46}" y="${py-36}" width="92" height="24" rx="12" fill="${x.col}"/><text x="${tx}" y="${py-19.5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${gfN(pk[1],1)} N</text>`});
   svg.innerHTML=g}
 document.addEventListener("fullscreenchange",()=>{if(S.gfModal){render()}});
