@@ -912,6 +912,10 @@ body.on-dash .wrap,body.on-dash .masthead .in{max-width:1180px}
 .gftog{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 12px;font:600 13px var(--f-display);cursor:pointer;min-height:36px}
 .gftog[aria-pressed=false]{opacity:.45;text-decoration:line-through}
 .gfm{width:100%;height:clamp(260px,55vh,480px);display:block}.gfmod-p:fullscreen .gfm{flex:1;height:auto;min-height:300px}
+.gftop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:end}
+@media(max-width:560px){.gftop{grid-template-columns:1fr}}
+.gfsec{display:grid;gap:2px;border-left:4px solid #8a6fd1;padding-left:14px}.gfsec b{font:800 clamp(28px,4vw,38px)/1 var(--f-display);color:#8a6fd1}.gfsec b small{font-size:.45em;font-weight:700;color:var(--muted)}
+.gfmin{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;font-size:13.5px;color:var(--fg);border-top:1px dashed var(--line);padding-top:10px}.gfmin-t{font-size:12px;font-weight:700;color:var(--muted)}.gfmin b{font-weight:700}
 .gfhr{border:0;border-top:1px solid var(--line);margin:4px 0}
 .gfgloss summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--accent);list-style:none}.gfgloss summary::before{content:"ⓘ ";}
 
@@ -2228,11 +2232,11 @@ function vGfEval(e){if(!e.gf||!Object.keys(e.gf).length)return"";
       const tile=(c,lb,x,u,hint)=>`<div class="gft" style="--tc:${c}"><span class="gft-l">${lb}</span><b>${gfN(x,x!=null&&Math.abs(x)<10?2:x!=null&&Math.abs(x)<100?1:0)}<small> ${u}</small></b><span class="gft-h">${hint}</span></div>`;
       return`<div class="gfside" style="--sc:${col(sd)}">
         ${sides.length>1||sd?`<div class="gfside-t"><span class="gfdot"></span>${lab(sd)}</div>`:""}
-        <div class="gfhero"><span class="gfhero-l">Fuerza máxima${at.length>1?` · mejor intento (${at.findIndex(a=>a.best)+1} de ${at.length})`:""}</span><b>${gfN(v.f,v.f!=null&&v.f<100?1:0)}<small> N</small></b><span class="gfhero-s">≈ ${gfN(v.f!=null?v.f/9.81:null,1)} kg${rel!=null?` · ${gfN(rel,2)} N/kg`:""}${v.tq!=null?` · ${gfN(v.tq,1)} N·m`:""}</span></div>
-        <div class="gftiles">${tile("#e07b3c","RFD 0–100",v.r100,"N/s","rapidez inicial")}${tile("#8a6fd1","RFD 0–200",v.r200,"N/s","rapidez a 0,2 s")}${tile("#3d8fd6",v.impL.replace(/ ms$/,""),v.imp,"N·s","explosividad")}</div>
+        <div class="gftop"><div class="gfhero"><span class="gfhero-l">Fuerza máxima${at.length>1?` · mejor intento (${at.findIndex(a=>a.best)+1} de ${at.length})`:""}</span><b>${gfN(v.f,v.f!=null&&v.f<100?1:0)}<small> N</small></b><span class="gfhero-s">≈ ${gfN(v.f!=null?v.f/9.81:null,1)} kg${rel!=null?` · ${gfN(rel,2)} N/kg`:""}${v.tq!=null?` · ${gfN(v.tq,1)} N·m`:""}</span></div>
+          ${v.r200!=null?`<div class="gfsec"><span class="gfhero-l">RFD 0–200 ms</span><b>${gfN(v.r200)}<small> N/s</small></b><span class="gfhero-s">rapidez para producir fuerza${v.f?` · alcanza ${gfN(100*v.r200*.2/v.f)}% de su fuerza máx.`:""}</span></div>`:""}</div>
         ${(()=>{const ch=[["Fuerza",/^fuerza$/,v.f],["RFD 0–200",/^rfd 0 200/,v.r200]].map(([l,re,cur])=>{const pv=gfPrevVal(e,tid,sd,re);if(!pv||cur==null||!pv.v)return"";const pc=100*(cur-pv.v)/pv.v;return`<span class="gflsi ${gfChgCls(pc)}">${l} <b>${pc>0?"▲ +":pc<0?"▼ −":""}${gfN(Math.abs(pc),1)}%</b></span>`}).filter(Boolean);
           const pv=gfPrevVal(e,tid,sd,/^fuerza$/);return ch.length?`<div class="gflsis"><span class="small muted">Cambio vs ${fdate(pv?pv.date:"")}</span>${ch.join("")}</div>`:""})()}
-        ${v.f&&(v.r100!=null||v.r200!=null)?`<div class="small muted">Alcanza ${v.r100!=null?`<b style="color:var(--fg)">${gfN(100*v.r100*.1/v.f)}%</b> de su fuerza máxima a los 100 ms`:""}${v.r100!=null&&v.r200!=null?" y ":""}${v.r200!=null?`<b style="color:var(--fg)">${gfN(100*v.r200*.2/v.f)}%</b> a los 200 ms`:""}.</div>`:""}
+        ${v.r100!=null||v.imp!=null?`<div class="gfmin"><span class="gfmin-t">Otros valores</span>${v.r100!=null?`<span>RFD 0–100 ms <b>${gfN(v.r100)} N/s</b>${v.f?` <span class="muted">(${gfN(100*v.r100*.1/v.f)}% de la fuerza máx.)</span>`:""}</span>`:""}${v.imp!=null?`<span>${esc(v.impL)} <b>${gfN(v.imp,v.imp<10?2:1)} N·s</b></span>`:""}</div>`:""}
         ${at.length>1?`<div class="gfatt"><div class="gfatt-h"><span>Otros intentos</span>${cv!=null?`<span class="gfcv ${cvc}">${gfN(cv,1)}% variación</span>`:""}</div><div class="tablewrap"><table class="rtab gftab"><thead><tr><th>Intento</th><th>Fuerza máx.</th><th>RFD 0–100</th><th>RFD 0–200</th><th>Impulso</th></tr></thead><tbody>${at.map((a,k)=>a.best?"":`<tr><td>${k+1}</td><td><b>${gfN(a.f,1)} N</b> <span class="small muted">≈ ${gfN(a.f/9.81,1)} kg</span></td><td>${gfN(a.r100)} N/s</td><td>${gfN(a.r200)} N/s</td><td>${gfN(a.i,2)} N·s</td></tr>`).join("")}</tbody></table></div></div>`:""}
       </div>`};
     const lsi=(()=>{if(!(sides.includes("D")&&sides.includes("I")))return"";const D=V("D"),I=V("I");const pill=(l,a,b)=>{if(a==null||!b)return"";const x=100*Math.min(a,b)/Math.max(a,b);return`<span class="gflsi ${x>=90?"ok":x>=80?"warn":"bad"}">${l} <b>${gfN(x)}%</b></span>`};
@@ -2245,9 +2249,9 @@ function vGfEval(e){if(!e.gf||!Object.keys(e.gf).length)return"";
   return`<div class="card stack gfcard"><div class="eyebrow">Célula de carga G-Force · fuerza isométrica</div>${cards}
     <details class="gfgloss"><summary>Cómo leer estos valores</summary><dl class="gfgl">
      <dt>Fuerza máxima</dt><dd>Cuánta fuerza puede producir. El valor principal para comparar evaluaciones y lados.</dd>
-     <dt>RFD 0–100 ms</dt><dd>Qué tan rápido sube la fuerza al inicio. Lo primero que se pierde tras una lesión.</dd>
+     <dt>RFD 0–100 ms</dt><dd>Qué tan rápido sube la fuerza al inicio. Lo primero que se pierde tras una lesión. Con el muestreo actual del G-Force (unos 10 valores por segundo) es poco confiable, por eso va como valor secundario.</dd>
      <dt>RFD 0–200 ms</dt><dd>Rapidez en los primeros 0,2 s; más estable que la de 0–100 ms.</dd>
-     <dt>Impulso</dt><dd>Fuerza acumulada en el primer cuarto de segundo: explosividad.</dd>
+     <dt>Impulso</dt><dd>Fuerza acumulada en el primer cuarto de segundo: explosividad. Se parece mucho al RFD 0–200, por eso va como valor secundario.</dd>
      <dt>Variación</dt><dd>Diferencia entre intentos. <span class="gflsi ok">bajo 5 %</span> <span class="gflsi warn">5–10 %</span> <span class="gflsi bad">sobre 10 %</span> revisar técnica o montaje.</dd>
      <dt>Simetría</dt><dd>Lado débil / lado fuerte. <span class="gflsi ok">90 % o más</span> <span class="gflsi warn">80–89 %</span> <span class="gflsi bad">bajo 80 %</span></dd>
      <dt>Cambio</dt><dd>Respecto de la última vez que se midió. <span class="gflsi ok">mejora 5 % o más</span> <span class="gflsi warn">entre −5 y +5 %: sin cambio claro</span> <span class="gflsi bad">baja 5 % o más</span> El 5 % es provisorio hasta que Volkine calcule su propio cambio mínimo real.</dd>
