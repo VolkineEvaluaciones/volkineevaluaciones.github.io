@@ -2242,7 +2242,7 @@ function vGfEval(e){if(!e.gf||!Object.keys(e.gf).length)return"";
     const lsi=(()=>{if(!(sides.includes("D")&&sides.includes("I")))return"";const D=V("D"),I=V("I");const pill=(l,a,b)=>{if(a==null||!b)return"";const x=100*Math.min(a,b)/Math.max(a,b);return`<span class="gflsi ${x>=90?"ok":x>=80?"warn":"bad"}">${l} <b>${gfN(x)}%</b></span>`};
       return`<div class="gflsis"><span class="small muted">Simetría (lado débil / fuerte)</span>${pill("Fuerza",D.f,I.f)}${pill("RFD 0–200",D.r200,I.r200)}</div>`})();
     const chips=[o.ang?o.ang+"°":"",o.d?"d "+String(o.d).replace(".",",")+" m":"",o.fs?"~"+gfN(o.fs)+" Hz":""].filter(Boolean);
-    const hasC=!!o.curves||Object.values(o.att||{}).some(l=>l.some(a=>a.c));
+    const hasC=!!o.curves||Object.values(o.att||{}).some(l=>l.some(a=>a.c))||(o.src==="pdf"&&(e.files||[]).some(f=>/^data:application\/pdf/.test(f.url||"")));
     return`<div class="gfc-t"><h3>${esc(name)}</h3>${chips.map(c=>`<span class="gfchip">${esc(c)}</span>`).join("")}${hasC?`<button class="btn sm gfgbtn" data-act="gfGraph" data-id="${esc(e.id)}|${esc(tid)}"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M2 17h16M3 14l4-5 4 3 6-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ver curva</button>`:""}</div>
       <div class="gfsides${sides.length>1?" two":""}">${sides.map(side).join("")}</div>${lsi}
 `}).join('<hr class="gfhr">');
@@ -2266,7 +2266,17 @@ function gfModalSeries(){const M=S.gfModal;const e=M&&S.evals.find(x=>x.id===M.e
     ser.push({key:sd+a.n,label:`${lab[sd]?lab[sd]+" · ":""}Intento ${i+1}${a.best?" ★":""}`,col:a.best?base:pal[k++%pal.length],w:a.best?3:1.8,best:a.best,pts:a.c})})});
   if(!ser.length&&o.curves)Object.entries(o.curves).forEach(([sd,p])=>ser.push({key:sd,label:lab[sd]||"Mejor intento",col:sd==="D"?GF_SIDES.D[1]:GF_SIDES.I[1],w:2.6,best:true,pts:p.map(q=>[q[0]/1000,q[1]])}));
   return{e,o,ser}}
-function vGfModal(){const r=gfModalSeries();if(!r)return"";const M=S.gfModal;const name=(T[M.tid]||{}).n||M.tid;
+/* Evaluaciones guardadas antes del gráfico: lee la curva desde el PDF adjunto y la guarda */
+async function gfRecoverCurves(eid,tid){const e=S.evals.find(x=>x.id===eid);if(!e||!e.gf||!e.gf[tid])return;
+  const gf=JSON.parse(JSON.stringify(e.gf));const o=gf[tid];let got=false;
+  for(const f of (e.files||[])){if(!/^data:application\/pdf/.test(f.url||""))continue;
+    try{const blob=await(await fetch(f.url)).blob();const L=await gfPdfLines(blob);if(!L.curves||!L.curves.length)continue;const r=gfPdfParse(L);
+      const tk=gfMatchTest(r.meta.prueba)||tid;if(tk!==tid)continue;const list=o.att&&o.att[r.side||"B"];if(!list)continue;
+      list.forEach(a=>{const pa=r.att.find(q=>q.n===a.n),c=L.curves.find(q=>q.n===a.n);if(pa&&c&&pa.onset!=null&&a.inc!==false&&!a.dup){a.c=c.pts.map(([t,v])=>[+(t-pa.onset).toFixed(3),v]);got=true}})}
+    catch(err){console.warn("curva G-Force",err)}}
+  if(got){try{await put("e",eid,{...e,gf})}catch(err){e.gf=gf}}else if(S.gfModal)S.gfModal.err="No se encontró el gráfico de intentos en el PDF adjunto. Vuelve a subir el informe con “Agregar informe G-Force”."}
+function vGfModal(){const M=S.gfModal;if(M&&(M.loading||M.err)){return`<div class="gfmod" data-act="gfGraphClose"><div class="gfmod-p" data-act="noop" role="dialog" aria-modal="true"><div class="gfmod-h"><h2 style="margin:0">Curva fuerza-tiempo</h2><button class="btn sm" data-act="gfGraphClose" aria-label="Cerrar">✕</button></div><p class="muted">${M.loading?'<span class="spin"></span> Leyendo la curva del PDF adjunto…':esc(M.err)}</p></div></div>`}
+  const r=gfModalSeries();if(!r)return"";const name=(T[M.tid]||{}).n||M.tid;
   return`<div class="gfmod" data-act="gfGraphClose"><div class="gfmod-p" id="gfModalPanel" data-act="noop" role="dialog" aria-modal="true" aria-label="Curva fuerza-tiempo de ${esc(name)}">
     <div class="gfmod-h"><div><div class="eyebrow">Curva fuerza-tiempo</div><h2 style="margin:0">${esc(name)}</h2><div class="small muted">${fdate(r.e.date)}</div></div>
       <div class="row" style="gap:6px"><button class="btn sm" data-act="gfFull">${document.fullscreenElement?"Salir de pantalla completa":"Pantalla completa"}</button><button class="btn sm" data-act="gfGraphClose" aria-label="Cerrar">✕</button></div></div>
@@ -3289,7 +3299,7 @@ document.addEventListener("click",async e=>{
   if(a==="impCancel"){S.imp=null;go();return}
   if(a==="impGo"){await runMjlImport();return}
   if(a==="noop")return;
-  if(a==="gfGraph"){const[eid,tid]=id.split("|");S.gfModal={eid,tid,hide:[]};render();return}
+  if(a==="gfGraph"){const[eid,tid]=id.split("|");S.gfModal={eid,tid,hide:[]};const ok=gfModalSeries();if(ok&&ok.ser.length){render();return}S.gfModal.loading=true;render();await gfRecoverCurves(eid,tid);S.gfModal&&(S.gfModal.loading=false);render();return}
   if(a==="gfGraphClose"){if(document.fullscreenElement)try{await document.exitFullscreen()}catch(err){}S.gfModal=null;render();return}
   if(a==="gfTog"&&S.gfModal){const h=S.gfModal.hide;const k=h.indexOf(id);if(k>=0)h.splice(k,1);else h.push(id);render();return}
   if(a==="gfFull"){const el=document.getElementById("gfModalPanel");try{if(document.fullscreenElement)await document.exitFullscreen();else if(el.requestFullscreen)await el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()}catch(err){}return}
