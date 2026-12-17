@@ -903,6 +903,15 @@ body.on-dash .wrap,body.on-dash .masthead .in{max-width:1180px}
 .gfar .tr{height:12px;border-radius:99px;background:var(--sunk);overflow:hidden}.gfar .br{display:block;height:100%;border-radius:99px;background:color-mix(in srgb,var(--sc) 35%,var(--sunk))}
 .gfar.best .br{background:var(--sc)}.gfar .v{font-weight:600;min-width:84px;text-align:right}.gfar.best .v{font-weight:800;color:var(--head)}
 .gflsis{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.gflsi{font-size:13px;padding:4px 12px;border-radius:999px;display:inline-block}
+.gfgbtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.gfmod{position:fixed;inset:0;z-index:200;background:rgba(10,20,30,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.gfmod-p{background:var(--surface);color:var(--fg);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.3);width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.gfmod-p:fullscreen{width:100vw;max-width:none;height:100vh;max-height:none;border-radius:0;padding:24px}
+.gfmod-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.gfmod-l{display:flex;flex-wrap:wrap;gap:6px}
+.gftog{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 12px;font:600 13px var(--f-display);cursor:pointer;min-height:36px}
+.gftog[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.gfm{width:100%;height:clamp(260px,55vh,480px);display:block}.gfmod-p:fullscreen .gfm{flex:1;height:auto;min-height:300px}
 .gfhr{border:0;border-top:1px solid var(--line);margin:4px 0}
 .gfgloss summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--accent);list-style:none}.gfgloss summary::before{content:"ⓘ ";}
 
@@ -2176,7 +2185,7 @@ function gfLines(svg,ser,x0,x1,o){const W=svg.clientWidth,H=svg.clientHeight;if(
   const y0=Math.min(0,...ys),y1=Math.max(...ys)*1.08,m={l:46,r:10,t:16,b:26},X=gfSc(x0,x1,m.l,W-m.r),Y=gfSc(y0,y1,H-m.b,m.t),mut=gfCss("--muted"),line=gfCss("--line");
   let g=gfTicks(y0,y1,4).map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${line}"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="${mut}">${gfN(v)}</text>`).join("");
   let lx=-99;(o.marks||[]).forEach(v=>{g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="${mut}" stroke-dasharray="3 4" opacity=".55"/>`;if(X(v)-lx>=30){g+=`<text x="${X(v)}" y="${H-m.b+15}" text-anchor="middle" font-size="11" fill="${mut}">${v}</text>`;lx=X(v)}});
-  g+=`<text x="${W-m.r}" y="${H-3}" text-anchor="end" font-size="11" fill="${mut}">ms</text><text x="${m.l}" y="${m.t-5}" font-size="11" fill="${mut}">N</text>`;
+  g+=`<text x="${W-m.r}" y="${H-3}" text-anchor="end" font-size="11" fill="${mut}">${o.xl||"ms"}</text><text x="${m.l}" y="${m.t-5}" font-size="11" fill="${mut}">N</text>`;
   g+=o.pre?o.pre(X,Y,m,W,H):"";
   ser.forEach(s=>g+=`<polyline fill="none" stroke="${s.col}" stroke-width="2.3" stroke-linejoin="round" points="${s.p.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}"/>`);
   g+=o.post?o.post(X,Y,m,W,H):"";svg.innerHTML=g;return{X,Y,m,W,x0,x1}}
@@ -2229,9 +2238,10 @@ function vGfEval(e){if(!e.gf||!Object.keys(e.gf).length)return"";
     const lsi=(()=>{if(!(sides.includes("D")&&sides.includes("I")))return"";const D=V("D"),I=V("I");const pill=(l,a,b)=>{if(a==null||!b)return"";const x=100*Math.min(a,b)/Math.max(a,b);return`<span class="gflsi ${x>=90?"ok":x>=80?"warn":"bad"}">${l} <b>${gfN(x)}%</b></span>`};
       return`<div class="gflsis"><span class="small muted">Simetría (lado débil / fuerte)</span>${pill("Fuerza",D.f,I.f)}${pill("RFD 0–200",D.r200,I.r200)}</div>`})();
     const chips=[o.ang?o.ang+"°":"",o.d?"d "+String(o.d).replace(".",",")+" m":"",o.fs?"~"+gfN(o.fs)+" Hz":""].filter(Boolean);
-    return`<div class="gfc-t"><h3>${esc(name)}</h3>${chips.map(c=>`<span class="gfchip">${esc(c)}</span>`).join("")}</div>
+    const hasC=!!o.curves||Object.values(o.att||{}).some(l=>l.some(a=>a.c));
+    return`<div class="gfc-t"><h3>${esc(name)}</h3>${chips.map(c=>`<span class="gfchip">${esc(c)}</span>`).join("")}${hasC?`<button class="btn sm gfgbtn" data-act="gfGraph" data-id="${esc(e.id)}|${esc(tid)}"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M2 17h16M3 14l4-5 4 3 6-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Ver curva</button>`:""}</div>
       <div class="gfsides${sides.length>1?" two":""}">${sides.map(side).join("")}</div>${lsi}
-      ${o.curves?`<svg class="gfv" data-gfe="${esc(e.id)}" data-tid="${esc(tid)}" role="img" aria-label="Curvas de ${esc(name)}"></svg>`:""}`}).join('<hr class="gfhr">');
+`}).join('<hr class="gfhr">');
   return`<div class="card stack gfcard"><div class="eyebrow">Célula de carga G-Force · fuerza isométrica</div>${cards}
     <details class="gfgloss"><summary>Cómo leer estos valores</summary><dl class="gfgl">
      <dt>Fuerza máxima</dt><dd>Cuánta fuerza puede producir. El valor principal para comparar evaluaciones y lados.</dd>
@@ -2246,7 +2256,29 @@ function vGfEval(e){if(!e.gf||!Object.keys(e.gf).length)return"";
 function gfDrawEval(){document.querySelectorAll("svg[data-gfe]").forEach(svg=>{const e=S.evals.find(x=>x.id===svg.dataset.gfe);const o=e&&e.gf&&e.gf[svg.dataset.tid];if(!o||!o.curves)return;
   const ser=["D","I"].filter(k=>o.curves[k]&&o.curves[k].length).map(k=>({col:GF_SIDES[k][1],p:o.curves[k].filter(q=>q[0]<=1000)}));
   gfLines(svg,ser,-100,1000,{marks:[0,200,400,600,800],pre:(X,Y,m,W,H)=>`<rect x="${X(0)}" y="${m.t}" width="${X(200)-X(0)}" height="${H-m.b-m.t}" fill="${gfCss("--muted")}" opacity=".08"/>`})})}
-function gfAfterRender(){if(S.gf)gfDraw();gfDrawEval()}
+function gfModalSeries(){const M=S.gfModal;const e=M&&S.evals.find(x=>x.id===M.eid);const o=e&&e.gf&&e.gf[M.tid];if(!o)return null;
+  const pal=["#8a6fd1","#3d8fd6","#c9a227","#8c99a6","#d0548f"];let k=0;const ser=[];const lab={D:"Derecho",I:"Izquierdo",B:""};
+  Object.entries(o.att||{}).forEach(([sd,l])=>{const base=sd==="D"?GF_SIDES.D[1]:sd==="I"?GF_SIDES.I[1]:"#368a81";l.filter(a=>a.inc!==false&&!a.dup).forEach((a,i)=>{if(!a.c)return;
+    ser.push({key:sd+a.n,label:`${lab[sd]?lab[sd]+" · ":""}Intento ${i+1}${a.best?" ★":""}`,col:a.best?base:pal[k++%pal.length],w:a.best?3:1.8,best:a.best,pts:a.c})})});
+  if(!ser.length&&o.curves)Object.entries(o.curves).forEach(([sd,p])=>ser.push({key:sd,label:lab[sd]||"Mejor intento",col:sd==="D"?GF_SIDES.D[1]:GF_SIDES.I[1],w:2.6,best:true,pts:p.map(q=>[q[0]/1000,q[1]])}));
+  return{e,o,ser}}
+function vGfModal(){const r=gfModalSeries();if(!r)return"";const M=S.gfModal;const name=(T[M.tid]||{}).n||M.tid;
+  return`<div class="gfmod" data-act="gfGraphClose"><div class="gfmod-p" id="gfModalPanel" data-act="noop" role="dialog" aria-modal="true" aria-label="Curva fuerza-tiempo de ${esc(name)}">
+    <div class="gfmod-h"><div><div class="eyebrow">Curva fuerza-tiempo</div><h2 style="margin:0">${esc(name)}</h2><div class="small muted">${fdate(r.e.date)}</div></div>
+      <div class="row" style="gap:6px"><button class="btn sm" data-act="gfFull">${document.fullscreenElement?"Salir de pantalla completa":"Pantalla completa"}</button><button class="btn sm" data-act="gfGraphClose" aria-label="Cerrar">✕</button></div></div>
+    <div class="gfmod-l">${r.ser.map(x=>`<button type="button" class="gftog" data-act="gfTog" data-id="${esc(x.key)}" aria-pressed="${!(M.hide||[]).includes(x.key)}" style="--tc:${x.col}"><span class="gfdot" style="--sc:${x.col}"></span>${esc(x.label)}</button>`).join("")}</div>
+    <svg id="gfM" class="gfm" role="img" aria-label="Fuerza en el tiempo de cada intento"></svg>
+    <div class="small muted">Tiempo desde el inicio de la contracción · franja gris: primeros 250 ms · ★ mejor intento</div></div></div>`}
+function gfDrawModal(){const svg=document.getElementById("gfM");const r=gfModalSeries();if(!svg||!r)return;const hide=S.gfModal.hide||[];
+  const ser=r.ser.filter(x=>!hide.includes(x.key)).sort((a,b)=>(a.best?1:0)-(b.best?1:0));
+  const tmax=Math.max(1,...r.ser.map(x=>x.pts[x.pts.length-1][0]));const marks=[];for(let v=0;v<=tmax;v+=tmax>3?1:.5)marks.push(+v.toFixed(1));
+  gfLines(svg,ser.length?ser.map(x=>({col:x.col,p:x.pts})):[{col:"transparent",p:[[0,0]]}],-.3,tmax,{xl:"s",marks,pre:(X,Y,m,W,H)=>`<rect x="${X(0)}" y="${m.t}" width="${X(.25)-X(0)}" height="${H-m.b-m.t}" fill="${gfCss("--muted")}" opacity=".1"/>`,
+    post:(X,Y)=>ser.filter(x=>x.best).map(x=>{const pk=x.pts.reduce((a,b)=>b[1]>a[1]?b:a);return`<circle cx="${X(pk[0])}" cy="${Y(pk[1])}" r="5" fill="${x.col}"/><text x="${Math.min(X(pk[0]),svg.clientWidth-60)}" y="${Y(pk[1])-10}" text-anchor="middle" font-size="13" font-weight="800" fill="${gfCss("--fg")}">${gfN(pk[1],1)} N</text>`}).join("")});
+  // widths
+  [...svg.querySelectorAll("polyline")].forEach((pl,i)=>{const x=ser[i];if(x)pl.setAttribute("stroke-width",x.w)})}
+document.addEventListener("fullscreenchange",()=>{if(S.gfModal){render()}});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&S.gfModal&&!document.fullscreenElement){S.gfModal=null;render()}});
+function gfAfterRender(){if(S.gf)gfDraw();gfDrawEval();if(S.gfModal)gfDrawModal()}
 window.addEventListener("resize",()=>{clearTimeout(window.__gfR);window.__gfR=setTimeout(gfAfterRender,120)});
 
 /* ----- Guardar ----- */
@@ -2268,10 +2300,28 @@ async function gfSave(){gfCollect();const G=S.gf;const t=T[G.tid];const mass=num
   catch(err){S.busy=null;render();setMsg(errText(err),true)}}
 
 /* ----- Informe PDF del "GARRIDO G-Force RFD Analyzer" ----- */
+/* Curvas del gráfico "Comparativa de intentos" (vectorial, matplotlib): toma cada línea y la pasa a segundos y Newtons usando las marcas de los ejes */
+async function gfPdfCurves(pg,tc,OPS){const num1=it=>/^-?\d+([.,]\d+)?$/.test(String(it.str).trim());
+  const nums=tc.items.filter(num1).map(it=>({v:+String(it.str).trim().replace(",","."),x:it.transform[4],y:it.transform[5],w:it.width,h:it.transform[3]||it.height||10}));
+  const grp=(key)=>{const m={};nums.forEach(n=>{const k=Math.round(n[key]);(m[k]=m[k]||[]).push(n)});return Object.values(m).sort((a,b)=>b.length-a.length)};
+  const xr=grp("y").find(g=>g.length>=3),yr=nums.filter(n=>!xr.includes(n));
+  const ycol=(()=>{const m={};yr.forEach(n=>{const k=Math.round(n.x+n.w);(m[k]=m[k]||[]).push(n)});return Object.values(m).sort((a,b)=>b.length-a.length)[0]})();
+  if(!xr||!ycol||ycol.length<3)return null;
+  const fit=(ps)=>{const n=ps.length,mx=ps.reduce((a,p)=>a+p[0],0)/n,my=ps.reduce((a,p)=>a+p[1],0)/n;let sxy=0,sxx=0;ps.forEach(p=>{sxy+=(p[0]-mx)*(p[1]-my);sxx+=(p[0]-mx)**2});const b=sxy/sxx;return v=>my+b*(v-mx)};
+  const X=fit(xr.map(n=>[n.x+n.w/2,n.v])),Y=fit(ycol.map(n=>[n.y+n.h*.35,n.v]));
+  const leg=tc.items.filter(it=>/^#\d+\s*\(/.test(String(it.str).trim())).sort((a,b)=>b.transform[5]-a.transform[5]).map(it=>+String(it.str).trim().match(/^#(\d+)/)[1]);
+  const ol=await pg.getOperatorList();let col=null;const lines=[];const xmin=Math.min(...xr.map(n=>n.x))-5,xmax=Math.max(...xr.map(n=>n.x+n.w))+5;
+  for(let i=0;i<ol.fnArray.length;i++){const fn=ol.fnArray[i],a=ol.argsArray[i];if(fn===OPS.setStrokeRGBColor)col=a;
+    if(fn===OPS.constructPath){const c=a[1];if(c.length<40)continue;const p=[];for(let k=0;k+1<c.length;k+=2)p.push([c[k],c[k+1]]);
+      if(p[0][0]<xmin||p[p.length-1][0]>xmax||p[p.length-1][0]<=p[0][0])continue;
+      let mono=true;for(let k=1;k<p.length;k++)if(p[k][0]<p[k-1][0]-.01){mono=false;break}if(!mono)continue;
+      if(ol.fnArray[i+1]===OPS.stroke||ol.fnArray.slice(i+1,i+3).includes(OPS.stroke))lines.push({col:col?Array.from(col).slice(0,3):null,pts:p.map(q=>[+X(q[0]).toFixed(3),+Y(q[1]).toFixed(1)])})}}
+  return lines.map((l,k)=>({n:leg[k]??k+1,pts:l.pts}))}
 async function gfPdfLines(file){const lib=window.pdfjsLib;if(!lib)throw new Error("el lector de PDF no cargó; revisa la conexión");
   try{lib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"}catch(e){}
   const pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;const out=[];
-  for(let i=1;i<=Math.min(pdf.numPages,30);i++){const tc=await(await pdf.getPage(i)).getTextContent();const rows=[];
+  for(let i=1;i<=Math.min(pdf.numPages,30);i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();const rows=[];
+    if(!out.curves&&tc.items.some(it=>/COMPARATIVA DE INTENTOS/i.test(it.str||"")))try{out.curves=await gfPdfCurves(pg,tc,lib.OPS)}catch(e){console.warn("curvas G-Force",e)}
     tc.items.forEach(it=>{const s=String(it.str||"").trim();if(!s)return;const y=it.transform[5],x=it.transform[4];let r=rows.find(q=>Math.abs(q.y-y)<3);if(!r){r={y,it:[]};rows.push(r)}r.it.push({x,s})});
     rows.sort((a,b)=>b.y-a.y).forEach(r=>out.push(r.it.sort((a,b)=>a.x-b.x).map(o=>o.s)))}
   return out}
@@ -2305,7 +2355,8 @@ function gfMatchTest(name){const n=normKey(name);if(!n)return null;const ks=gfTe
   return ks.find(k=>normKey(T[k].n)===n)||ks.find(k=>normKey(T[k].n).includes(n)||n.includes(normKey(T[k].n).split(" (")[0]))||
     (/squat|sentadilla/.test(n)?ks.find(k=>/squat|sentadilla/.test(normKey(T[k].n))):null)||(/aduc/.test(n)?"add_iso":/abduc/.test(n)?"abd_iso":/cuadri|extension de rodilla/.test(n)?"q_iso":/isquio|flexion de rodilla/.test(n)?"h_iso":/plantar|soleo|gemelo/.test(n)?"pf_iso":null)}
 async function gfAddPdfs(files){const G=S.gf;setMsg("Leyendo informe…");
-  for(const file of files){try{const r=gfPdfParse(await gfPdfLines(file));const x={id:uidgen(),file,name:file.name,...r};gfPdfBest(x);
+  for(const file of files){try{const L=await gfPdfLines(file);const r=gfPdfParse(L);
+      if(L.curves&&L.curves.length)r.att.forEach(a=>{const c=L.curves.find(q=>q.n===a.n);if(c&&a.onset!=null)a.curve=c.pts.map(([t,f])=>[+(t-a.onset).toFixed(3),f])});const x={id:uidgen(),file,name:file.name,...r};gfPdfBest(x);
       const tid=gfMatchTest(r.meta.prueba);x.tid=tid||G.tid;x.unknownTest=!tid;
       if(!G.pdfs.length){if(tid)G.tid=tid;if(!G.eid&&x.date)G.date=x.date;if(r.meta.peso){if(num(G.mass)&&num(G.mass)!==r.meta.peso)S.toast=`Se usó la masa del informe (${String(r.meta.peso).replace(".",",")} kg) en vez de la de la ficha (${G.mass} kg).`;G.mass=String(r.meta.peso)}if(!G.ang){const a=String(r.meta.pos).match(/rodilla\s*(\d+)/i);if(a)G.ang=a[1]}}
       G.pdfs.push(x)}
@@ -2334,7 +2385,7 @@ async function gfSavePdf(){gfCollect();const G=S.gf;const mass=num(G.mass),d=num
     R("Fuerza",b.fmax,"N",1);R("Fuerza relativa",mass?b.fmax/mass:b.rel,"N/kg",2);if(d){R("Torque",b.fmax*d,"N·m",1);if(mass)R("Torque relativo",b.fmax*d/mass,"N·m/kg",2)}
     R("RFD 0–100 ms",b.w&&b.w[100],"N/s",0);R("RFD 0–200 ms",b.w&&b.w[200],"N/s",0);R("Impulso 0–250 ms",b.imp250,"N·s",2);
     const o=gf[tid]||(gf[tid]={src:"pdf",ang:G.ang||"",d:G.d||"",pos:x.meta.pos||"",onset:x.meta.onset||"",filtro:x.meta.filtro||"",att:{}});
-    o.att[x.side||"B"]=x.att.map(a=>({n:a.n,f:a.fmax,r100:a.w?a.w[100]:null,r200:a.w?a.w[200]:null,i:a.imp250,best:a===b,inc:a.inc,dup:a.dup}));
+    o.att[x.side||"B"]=x.att.map(a=>({n:a.n,f:a.fmax,r100:a.w?a.w[100]:null,r200:a.w?a.w[200]:null,i:a.imp250,best:a===b,inc:a.inc,dup:a.dup,...(a.curve&&a.inc&&!a.dup?{c:a.curve}:{})}));
     if(assets&&x.file){try{const up=await assets.upload(x.file);files.push({name:x.file.name,asset:up.id,url:up.url})}catch(e){files.push({name:x.file.name})}}else files.push({name:x.name})}
   if(!rows.length){setMsg("Sube un informe con al menos un intento marcado.",true);return}
   const tid0=Object.keys(gf)[0];const t=T[tid0];const ex=G.eid?S.evals.find(x=>x.id===G.eid):S.evals.find(x=>x.pid===G.pid&&x.date===G.date);
@@ -2356,7 +2407,7 @@ function render(){
   else if(S.view==="carpetas")h=S.bedit?vBatEdit():S.test?vTest():S.folder?vFolder():vFolders();
   else if(S.view==="agenda")h=vAgenda();
   else h=S.test?vTest():vCatalog();
-  app.innerHTML=h;
+  app.innerHTML=h+(S.gfModal&&!S.gf?vGfModal():"");
   gfAfterRender();
 }
 /* Al desplegar algo, mover la pantalla hasta lo que se abrió */
@@ -3233,6 +3284,11 @@ document.addEventListener("click",async e=>{
   if(a==="impDel"&&S.imp){S.imp.people.splice(+id,1);render();return}
   if(a==="impCancel"){S.imp=null;go();return}
   if(a==="impGo"){await runMjlImport();return}
+  if(a==="noop")return;
+  if(a==="gfGraph"){const[eid,tid]=id.split("|");S.gfModal={eid,tid,hide:[]};render();return}
+  if(a==="gfGraphClose"){if(document.fullscreenElement)try{await document.exitFullscreen()}catch(err){}S.gfModal=null;render();return}
+  if(a==="gfTog"&&S.gfModal){const h=S.gfModal.hide;const k=h.indexOf(id);if(k>=0)h.splice(k,1);else h.push(id);render();return}
+  if(a==="gfFull"){const el=document.getElementById("gfModalPanel");try{if(document.fullscreenElement)await document.exitFullscreen();else if(el.requestFullscreen)await el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()}catch(err){}return}
   if(a==="gfOpen"){gfOpen(S.pid,null);go();return}
   if(a==="gfOpenE"){const ev=S.evals.find(x=>x.id===S.eid);if(ev){gfOpen(ev.pid,ev.id);go()}return}
   if(a==="gfCancel"){S.gf=null;go();return}
